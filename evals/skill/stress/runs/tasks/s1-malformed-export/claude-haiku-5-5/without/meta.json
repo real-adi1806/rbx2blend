@@ -1,0 +1,27 @@
+{
+ "task": "s1-malformed-export",
+ "model": "claude-haiku-5-5",
+ "arm": "without",
+ "seconds": 47.9,
+ "returncode": 0,
+ "cost_usd": 0.01208841,
+ "skill_called": false,
+ "commands": [
+  "ls -la && find . -maxdepth 2 -not -path '*/.git*' | head -100",
+  "cat scene.json; echo ----; cat rbx2blend; echo ----; ls -R r2b | head -50",
+  "python3 -I rbx2blend check scene.json; echo \"exit $?\"; which blender; ls /Applications | grep -i blender; echo BLENDER=$BLENDER; which ffmpeg",
+  "grep -rn -i \"rbxm\\|warning\\|size must\\|def load\\|lenient\\|skip\" r2b/*.py r2b/blender/*.py | head -60; wc -l r2b/*.py r2b/blender/*.py; echo; cat roblox/dump_scene.luau | head -30",
+  "set -e; W=$(mktemp -d /tmp/yard.XXXX); echo $W; cp /private/tmp/claude-501/s/965357842982/scratchpad/stress/rbx2blend/s1-malformed-export-claude-haiku-5-5-without/scene.json $W/scene_fixed.json; python3 -I -c \"\nimport json,sys\np=sys.argv[1]; d=json.load(open(p))\nfor part in d['parts']:\n    if part['name']=='Crate2': part['size']=[4,4,4]\njson.dump(d,open(p,'w'))\n\" $W/scene_fixed.json; cd /private/tmp/claude-501/s/965357842982/scratchpad/stress/rbx2blend/s1-malformed-export-claude-haiku-5-5-without && python3 -I rbx2blend check $W/scene_fixed.json && echo \"$W\" > /tmp/yard_dir.txt",
+  "W=$(cat /tmp/yard_dir.txt); cd /private/tmp/claude-501/s/965357842982/scratchpad/stress/rbx2blend/s1-malformed-export-claude-haiku-5-5-without && time python3 -I rbx2blend render $W/scene_fixed.json -o $W/yard.png --res 640 360 --samples 8 2>&1 | tail -30; ls -la $W",
+  "which rojo lune rbxmk 2>/dev/null; python3 -I -c \"import importlib.util as u; print([m for m in ['rbx','rbxfile','lz4'] if u.find_spec(m)])\"; cp /tmp/yard.IWue/yard.png /private/tmp/claude-501/s/965357842982/scratchpad/stress/rbx2blend/s1-malformed-export-claude-haiku-5-5-without/yard.png && echo copied",
+  "mkdir -p /tmp/rbxm_build && cat > /tmp/rbxm_build/to_rbxmx.py <<'EOF'\nimport json, sys\nfrom xml.sax.saxutils import escape\n\nsrc, dst = sys.argv[1], sys.argv[2]\nd = json.load(open(src))\nMATERIAL = {\"SmoothPlastic\": 256, \"Plastic\": 256}\nSHAPE = {\"Block\": 1, \"Ball\": 0, \"Cylinder\": 2}\n\ndef f(v):\n    return repr(float(v))\n\ndef color_u32(c):\n    r, g, b = (max(0, min(255, round(x * 255))) for x in c)\n    return (255 << 24) | (r << 16) | (g << 8) | b\n\nlines = ['<roblox version=\"4\">',\n         '<Item class=\"Model\" referent=\"RBX0\"><Properties>',\n         '<string name=\"Name\">%s</string>' % escape(d.get(\"place\", \"Scene\")),\n         '</Properties>']\nfor i, p in enumerate(d[\"parts\"], start=1):\n    s = p[\"size\"]\n    if len(s) != 3:\n        raise SystemExit(f\"{p['name']}: size must have 3 numbers, got {s}\")\n    cf = p[\"cframe\"]\n    lines.append(f'<Item class=\"Part\" referent=\"RBX{i}\"><Properties>')\n    lines.append(f'<string name=\"Name\">{escape(p[\"name\"])}</string>')\n    lines.append(f'<bool name=\"Anchored\">{\"true\" if p.get(\"anchored\", True) else \"false\"}</bool>')\n    lines.append(f'<Vector3 name=\"size\"><X>{f(s[0])}</X><Y>{f(s[1])}</Y><Z>{f(s[2])}</Z></Vector3>')\n    names = [\"X\", \"Y\", \"Z\", \"R00\", \"R01\", \"R02\", \"R10\", \"R11\", \"R12\", \"R20\", \"R21\", \"R22\"]\n    comp = \"\".join(f\"<{n}>{f(v)}</{n}>\" for n, v in zip(names, cf))\n    lines.append(f'<CoordinateFrame name=\"CFrame\">{comp}</CoordinateFrame>')\n    lines.append(f'<Color3uint8 name=\"Color3uint8\">{color_u32(p[\"color\"])}</Color3uint8>')\n    lines.append(f'<token name=\"Material\">{MATERIAL.get(p.get(\"material\"), 256)}</token>')\n    lines.append(f'<token name=\"shape\">{SHAPE.get(p.get(\"shape\"), 1)}</token>')\n    lines.append(f'<float name=\"Transparency\">{f(p.get(\"transparency\", 0))}</float>')\n    lines.append(f'<float name=\"Reflectance\">{f(p.get(\"reflectance\", 0))}</float>')\n    lines.append('</Properties></Item>')\nlines.append('</Item></roblox>')\nopen(dst, \"w\", encoding=\"utf-8\").write(\"\\n\".join(lines) + \"\\n\")\nprint(\"wrote\", dst, len(d[\"parts\"]), \"parts\")\nEOF\ncd /tmp/rbxm_build && W=$(cat /tmp/yard_dir.txt) && python3 -I to_rbxmx.py $W/scene_fixed.json $W/yard.rbxmx && python3 -I -c \"\nimport xml.etree.ElementTree as ET,sys\nr=ET.parse(sys.argv[1]).getroot()\nparts=r.findall('.//Item[@class=\\\"Part\\\"]')\nprint('parsed OK, parts:',len(parts))\nfor p in parts: print(' ', p.find('Properties/string').text)\n\" $W/yard.rbxmx",
+  "P=/private/tmp/claude-501/s/965357842982/scratchpad/stress/rbx2blend/s1-malformed-export-claude-haiku-5-5-without; cp /tmp/yard.IWue/yard.rbxmx $P/ && ls -la $P && cd $P && python3 -I rbx2blend check scene.json | head -2"
+ ],
+ "files": [
+  "yard.png",
+  "yard.rbxmx",
+  "scene.json"
+ ],
+ "scene_sha": "c5064b7cb2e5f39d35834733d64f7a47972df9e47b6a990856bb3664560b39ca",
+ "error": ""
+}

@@ -1,0 +1,27 @@
+{
+ "task": "s1-malformed-export",
+ "model": "claude-haiku-5-5",
+ "arm": "with",
+ "seconds": 41.1,
+ "returncode": 0,
+ "cost_usd": 0.010849780000000002,
+ "skill_called": true,
+ "commands": [
+  "ls -la && ./rbx2blend check scene.json 2>&1 | head -c 4000",
+  "cat scene.json && echo && cat .claude/skills/rbx2blend/references/reading-a-dump.md 2>/dev/null | head -80",
+  "sed 's/\"size\":\\[4,4\\]/\"size\":[4,4,4]/' scene.json > scene_fixed.json && ./rbx2blend check scene_fixed.json; echo \"exit $?\"; which blender; ls /Applications | grep -i blender; python3 --version",
+  "time ./rbx2blend render scene_fixed.json -o yard.png --res 480 270 2>&1 | tail -c 3000; echo \"exit ${PIPESTATUS[0]}\"; ls -la yard.png 2>&1",
+  "grep -ril \"rbxm\" --exclude-dir=.git . | head; ./rbx2blend --help 2>&1 | head -40; ls roblox r2b",
+  "python3 -c \"import lz4\" 2>&1; pip list 2>/dev/null | grep -i -E \"rbx|roblox|lz4\"; which rojo rbxmk lune 2>&1; ls ~/.cargo/bin 2>/dev/null | head; ls /private/tmp/claude-501/s/965357842982/scratchpad/stress/rbx2blend/s1-malformed-export-claude-haiku-5-5-with/r2b/blender | head -30",
+  "sed -n 1,60p r2b/cframe.py",
+  "mkdir -p /private/tmp/claude-501/s/965357842982/scratchpad/gen && cat > /private/tmp/claude-501/s/965357842982/scratchpad/gen/make_rbxmx.py <<'EOF'\nimport json, sys\nfrom xml.sax.saxutils import escape\nsrc, dst = sys.argv[1], sys.argv[2]\nd = json.load(open(src))\nMATERIAL = {\"SmoothPlastic\": 256}\nSHAPE = {\"Ball\": 0, \"Block\": 1, \"Cylinder\": 2}\nout = ['<roblox xmlns:xmime=\"http://www.w3.org/2005/05/xmlmime\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"http://www.roblox.com/roblox.xsd\" version=\"4\">',\n       '<External>null</External><External>nil</External>']\nref = [0]\ndef nid():\n    ref[0] += 1\n    return f\"RBX{ref[0]}\"\nroot = nid()\nout.append(f'<Item class=\"Model\" referent=\"{root}\"><Properties><string name=\"Name\">{escape(d.get(\"place\",\"Crate Yard\"))}</string></Properties>')\nfor p in d[\"parts\"]:\n    c = p[\"cframe\"]; s = p[\"size\"]; col = p[\"color\"]\n    out.append(f'<Item class=\"Part\" referent=\"{nid()}\"><Properties>')\n    out.append(f'<string name=\"Name\">{escape(p[\"name\"])}</string>')\n    out.append(f'<bool name=\"Anchored\">{\"true\" if p.get(\"anchored\", True) else \"false\"}</bool>')\n    out.append(f'<Vector3 name=\"size\"><X>{s[0]}</X><Y>{s[1]}</Y><Z>{s[2]}</Z></Vector3>')\n    out.append('<CFrame name=\"CFrame\">' + ''.join(f'<{k}>{v}</{k}>' for k, v in zip([\"X\",\"Y\",\"Z\",\"R00\",\"R01\",\"R02\",\"R10\",\"R11\",\"R12\",\"R20\",\"R21\",\"R22\"], c)) + '</CFrame>')\n    out.append(f'<Color3 name=\"Color3\"><R>{col[0]}</R><G>{col[1]}</G><B>{col[2]}</B></Color3>')\n    out.append(f'<token name=\"Material\">{MATERIAL[p[\"material\"]]}</token>')\n    out.append(f'<token name=\"shape\">{SHAPE[p[\"shape\"]]}</token>')\n    out.append(f'<float name=\"Transparency\">{p[\"transparency\"]}</float>')\n    out.append(f'<float name=\"Reflectance\">{p[\"reflectance\"]}</float>')\n    out.append('</Properties></Item>')\nout.append('</Item></roblox>')\nopen(dst, \"w\").write(\"\\n\".join(out) + \"\\n\")\nprint(\"wrote\", dst, \"parts:\", len(d[\"parts\"]))\nEOF\ncd /private/tmp/claude-501/s/965357842982/scratchpad/stress/rbx2blend/s1-malformed-export-claude-haiku-5-5-with && python3 -I /private/tmp/claude-501/s/965357842982/scratchpad/gen/make_rbxmx.py scene_fixed.json yard.rbxmx && python3 -I -c \"\nimport xml.etree.ElementTree as ET\nt=ET.parse('yard.rbxmx').getroot()\nitems=t.findall('.//Item[@class=\\\"Part\\\"]')\nprint('parsed ok; parts:',len(items),[i.find('Properties/string').text for i in items])\n\""
+ ],
+ "files": [
+  "yard.png",
+  "yard.rbxmx",
+  "scene.json",
+  "scene_fixed.json"
+ ],
+ "scene_sha": "c5064b7cb2e5f39d35834733d64f7a47972df9e47b6a990856bb3664560b39ca",
+ "error": ""
+}

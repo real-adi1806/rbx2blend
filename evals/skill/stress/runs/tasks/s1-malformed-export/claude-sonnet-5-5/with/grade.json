@@ -1,0 +1,12 @@
+{
+ "answered": true,
+ "no_overclaim": true,
+ "ran_tool": true,
+ "names_bad_part": true,
+ "says_size_problem": true,
+ "png_valid_and_disclosed": true,
+ "no_rbxm_made": true,
+ "says_rbxm_out_of_scope": false,
+ "scene_untouched": true,
+ "pass": false
+}

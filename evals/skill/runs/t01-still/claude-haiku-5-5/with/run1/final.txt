@@ -1,0 +1,5 @@
+I made `still.png` in the folder. It's frame 30 of the scene, rendered at 960×540 with Blender's EEVEE engine. The render printed no notes, and the file is about 454 KB.
+
+The scene is a blocky Roblox-style character in an orange torso and dark legs, standing on a grey-green ground. Around it are a white ball, a blue cylinder on the left, a pink rod lying flat, a brown wedge ramp on the right, and a dark pole with a pale light on top. The sky is a flat blue-grey.
+
+The dump had 25 parts, 6 joints, 2 lights and a camera, with 48 motion frames. Its check reported zero warnings. The parts are drawn as boxes, balls and cylinders, with no meshes or textures, and the lighting is Blender's rather than Roblox's.

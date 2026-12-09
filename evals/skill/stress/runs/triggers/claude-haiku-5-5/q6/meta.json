@@ -1,0 +1,10 @@
+{
+ "id": "q6",
+ "prompt": "Write a Blender Python script that makes a donut with a torus and renders a 5 second turntable to donut.mp4.",
+ "should_trigger": false,
+ "triggered": false,
+ "correct": true,
+ "returncode": 0,
+ "cost_usd": 0.019314069999999996,
+ "seconds": 200.4
+}

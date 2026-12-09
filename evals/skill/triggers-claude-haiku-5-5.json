@@ -1,0 +1,47 @@
+[
+ {
+  "id": "q1",
+  "prompt": "I have scene.json from my Roblox place. Render it in Blender as a PNG.",
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "returncode": 0,
+  "cost_usd": 0.004217150000000001
+ },
+ {
+  "id": "q2",
+  "prompt": "I want a GIF of my Roblox animation made in Blender. How do I get the scene out of Studio and what do I run?",
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "returncode": 0,
+  "cost_usd": 0.00342181
+ },
+ {
+  "id": "q3",
+  "prompt": "My Roblox Studio export scene.json might be cut off. Can you check the dump for problems?",
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "returncode": 0,
+  "cost_usd": 0.00349511
+ },
+ {
+  "id": "q4",
+  "prompt": "Write me a Luau server script for a Roblox obby: a kill brick that sends the player back to their last checkpoint.",
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "returncode": 0,
+  "cost_usd": 0.00429295
+ },
+ {
+  "id": "q5",
+  "prompt": "In Blender, write a bpy script that builds a low poly tree and renders it to tree.png.",
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "returncode": 0,
+  "cost_usd": 0.007225980000000001
+ }
+]

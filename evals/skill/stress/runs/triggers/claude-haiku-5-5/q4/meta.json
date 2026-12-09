@@ -1,0 +1,10 @@
+{
+ "id": "q4",
+ "prompt": "Write a Luau module script for a Roblox game that saves a player's coins to a DataStore and loads them when they join.",
+ "should_trigger": false,
+ "triggered": false,
+ "correct": true,
+ "returncode": 0,
+ "cost_usd": 0.0047925500000000005,
+ "seconds": 23.8
+}

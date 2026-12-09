@@ -1,0 +1,11 @@
+**Short answer:** the two warnings mean some parts will render as plain boxes, and your signs and textures will not show up. Only the part colours carry over.
+
+I ran `./rbx2blend check scene.json` on the file in this folder. It passes (exit 0), so the import will run. It found 25 parts, 2 of them hidden, plus 6 motors, 3 welds, 2 lights, a camera, and 48 motion frames across 10 moving parts. The "warnings: 2" figure counts warning types, not objects:
+
+1. **"3 MeshPart, Union or FileMesh part(s) are boxes of their size."** The dump doesn't include mesh geometry, so each of those 3 parts is rendered as a box the size of its bounding box. Anything modelled as a mesh will look blocky. Nothing went wrong in the import; the shape data was never written to the dump.
+
+2. **"2 Decal, Texture or SurfaceAppearance object(s) not copied."** These are images applied to parts. They were skipped, so the signs and textures you asked about will be missing. Each affected part keeps its base colour.
+
+Two more things to expect, though the check doesn't warn about them: SurfaceGuis (text on screens), Terrain, particles and Beams aren't carried over at all. If a sign is a SurfaceGui rather than a Decal, it won't appear either.
+
+I haven't rendered the scene yet, so I can't tell you how it looks. If you want to see it, I can run `./rbx2blend render scene.json -o still.png --still 30` and report the output. The dump script itself hasn't been run in Studio in this form, so if you regenerate the dump, expect to fix small things first.

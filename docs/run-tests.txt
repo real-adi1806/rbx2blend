@@ -1,0 +1,44 @@
+test_command_line_renders_a_still_and_frames (test_blender.InBlender.test_command_line_renders_a_still_and_frames) ... ok
+test_import_motion_camera_and_render_checks (test_blender.InBlender.test_import_motion_camera_and_render_checks) ... ok
+test_angles_make_a_rotation (test_core.CFrameMaths.test_angles_make_a_rotation) ... ok
+test_inverse_undoes (test_core.CFrameMaths.test_inverse_undoes) ... ok
+test_look_at_points_the_look_vector (test_core.CFrameMaths.test_look_at_points_the_look_vector) ... ok
+test_yaw_turns_x_towards_minus_z (test_core.CFrameMaths.test_yaw_turns_x_towards_minus_z) ... ok
+test_bad_inputs_are_named (test_core.DumpChecker.test_bad_inputs_are_named) ... ok
+test_command_line_names_bad_input_without_a_traceback (test_core.DumpChecker.test_command_line_names_bad_input_without_a_traceback) ... ok
+test_example_counts (test_core.DumpChecker.test_example_counts) ... ok
+test_example_is_clean (test_core.DumpChecker.test_example_is_clean) ... ok
+test_load_raises_with_all_problems (test_core.DumpChecker.test_load_raises_with_all_problems) ... ok
+test_separate_motion_file_is_merged (test_core.DumpChecker.test_separate_motion_file_is_merged) ... ok
+test_committed_example_is_what_the_script_writes (test_core.ExampleFile.test_committed_example_is_what_the_script_writes) ... ok
+test_bad_path_is_refused (test_core.Receiver.test_bad_path_is_refused) ... ok
+test_join_rebuilds_a_printed_dump (test_core.Receiver.test_join_rebuilds_a_printed_dump) ... ok
+test_non_json_is_refused (test_core.Receiver.test_non_json_is_refused) ... ok
+test_pieces_are_joined_and_saved (test_core.Receiver.test_pieces_are_joined_and_saved) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 4.667s
+
+OK
+
+MEASURED {"camera_centre_error": 1e-06, "rest_corner_error_mm": 0.000677, "halfway_corner_offset_mm": 12.976614, "motion_corner_error_mm": 0.000485, "tiny_render_luma_mean": 0.6769, "tiny_render_luma_sd": 0.1005}
+test_field_of_view_is_vertical_in_every_mode (__main__.FieldOfView.test_field_of_view_is_vertical_in_every_mode) ... ok
+test_camera_matches_the_dump (__main__.Import.test_camera_matches_the_dump) ... ok
+test_every_part_lands_where_the_dump_says (__main__.Import.test_every_part_lands_where_the_dump_says) ... ok
+test_mesh_kinds (__main__.Import.test_mesh_kinds) ... ok
+test_mesh_sizes (__main__.Import.test_mesh_sizes) ... ok
+test_object_counts (__main__.Import.test_object_counts) ... ok
+test_spot_light_points_down (__main__.Import.test_spot_light_points_down) ... ok
+test_upright_pole_and_wedge_slope (__main__.Import.test_upright_pole_and_wedge_slope) ... ok
+test_yaw_becomes_a_turn_about_blender_z (__main__.Import.test_yaw_becomes_a_turn_about_blender_z) ... ok
+test_a_dump_with_only_parts_imports_and_frames_itself (__main__.Minimal.test_a_dump_with_only_parts_imports_and_frames_itself) ... ok
+test_world_matrices_are_current_right_after_build (__main__.Minimal.test_world_matrices_are_current_right_after_build) ... ok
+test_camera_follows_its_route (__main__.Motion.test_camera_follows_its_route) ... ok
+test_in_between_frames_do_not_spin_the_long_way (__main__.Motion.test_in_between_frames_do_not_spin_the_long_way) ... ok
+test_scene_timing (__main__.Motion.test_scene_timing) ... ok
+test_the_arm_really_rises (__main__.Motion.test_the_arm_really_rises) ... ok
+test_tracked_parts_follow_every_recorded_frame (__main__.Motion.test_tracked_parts_follow_every_recorded_frame) ... ok
+test_untracked_parts_stay_put (__main__.Motion.test_untracked_parts_stay_put) ... ok
+test_a_tiny_render_has_a_picture_in_it (__main__.Render.test_a_tiny_render_has_a_picture_in_it) ... ok
+Ran 18 tests in 0.437s
+OK

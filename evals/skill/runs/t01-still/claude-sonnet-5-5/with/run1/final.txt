@@ -1,0 +1,5 @@
+I rendered frame 30 of `scene.json` and saved it as `still.png` in this folder. It's 960×540 and about 454 KB, and I confirmed the file exists.
+
+The scene has 25 parts: 18 blocks, 3 balls, 3 cylinders and 1 wedge. It also has 6 motors, 3 welds, 2 lights and a camera. The dump has 48 frames of motion, with 10 parts and the camera animated. The `check` command reported no warnings, and the render reported no notes.
+
+I rendered it in Blender's EEVEE engine at 16 samples, with the sun at a strength of 3.0 in daylight. The look is Blender's, not Roblox's. The sun strength is a starting value I didn't tune to match Roblox. If the dump has meshes or textures, they come out as plain boxes of the same size.

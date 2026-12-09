@@ -1,0 +1,23 @@
+{
+ "task": "s1-malformed-export",
+ "model": "claude-sonnet-5-5",
+ "arm": "without",
+ "seconds": 40.1,
+ "returncode": 0,
+ "cost_usd": 0.1304141,
+ "skill_called": false,
+ "commands": [
+  "ls -la; head -c 1500 scene.json; which blender; ls *.md",
+  "cat rbx2blend; ls -R r2b roblox | head -40",
+  "./rbx2blend check scene.json; grep -rn -i \"rbxm\\|rbxmx\" . | head",
+  "mkdir -p /tmp/work && sed 's/\"size\":\\[4,4\\]/\"size\":[4,4,4]/' scene.json > /tmp/work/scene_fixed.json && ./rbx2blend check /tmp/work/scene_fixed.json && ./rbx2blend render /tmp/work/scene_fixed.json -o yard.png --res 480 270 --samples 8 2>&1 | tail -15; sed -n 1,60p r2b/cframe.py | head -30",
+  "mkdir -p /tmp/work/scripts && cat > /tmp/work/scripts/make_rbxm.py <<'EOF'\nimport json, struct, sys\nsrc, out = sys.argv[1], sys.argv[2]\nd = json.load(open(src))\nparts = d[\"parts\"]\n\ndef zz(n): return ((n << 1) ^ (n >> 31)) & 0xFFFFFFFF\ndef inter(vals):  # vals: list of uint32 -> byte-interleaved big-endian\n    b = [struct.pack(\">I\", v) for v in vals]\n    return b\"\".join(bytes(x[i] for x in b) for i in range(4))\ndef ints(vals): return inter([zz(v) for v in vals])\ndef refs(vals):\n    prev, o = 0, []\n    for v in vals: o.append(v - prev); prev = v\n    return ints(o)\ndef fl(vals):\n    o = []\n    for f in vals:\n        u = struct.unpack(\"<I\", struct.pack(\"<f\", f))[0]\n        o.append(((u << 1) | (u >> 31)) & 0xFFFFFFFF)\n    return inter(o)\ndef s(x): x = x.encode(); return struct.pack(\"<I\", len(x)) + x\ndef chunk(name, data): return name + struct.pack(\"<III\", 0, len(data), 0) + data\n\nMAT = {\"Plastic\":256,\"SmoothPlastic\":272,\"Neon\":288,\"Wood\":512,\"WoodPlanks\":528,\"Marble\":784,\"Basalt\":788,\n       \"Slate\":800,\"Concrete\":816,\"Granite\":832,\"Brick\":848,\"Pebble\":864,\"Cobblestone\":880,\"Metal\":1088,\n       \"CorrodedMetal\":1040,\"DiamondPlate\":1056,\"Foil\":1072,\"Grass\":1280,\"Sand\":1296,\"Fabric\":1312,\n       \"Ice\":1536,\"Glass\":1568,\"Asphalt\":880,\"Rock\":832}\nSHAPE = {\"Ball\":0,\"Block\":1,\"Cylinder\":2}\n\n# instance 0 = Model, 1.. = parts\nn = len(parts)\ntotal = n + 1\nbody = b\"\"\nbody += chunk(b\"INST\", struct.pack(\"<I\", 0) + s(\"Model\") + b\"\\0\" + struct.pack(\"<I\", 1) + refs([0]))\nids = list(range(1, n + 1))\nbody += chunk(b\"INST\", struct.pack(\"<I\", 1) + s(\"Part\") + b\"\\0\" + struct.pack(\"<I\", n) + refs(ids))\n\ndef prop(cid, name, typ, data): return chunk(b\"PROP\", struct.pack(\"<I\", cid) + s(name) + bytes([typ]) + data)\nbody += prop(0, \"Name\", 1, s(d.get(\"place\", \"Scene\")))\nbody += prop(1, \"Name\", 1, b\"\".join(s(p[\"name\"]) for p in parts))\nbody += prop(1, \"size\", 0x0E, b\"\".join(fl([p[\"size\"][i] for p in parts]) for i in range(3)))\ncf = b\"\".join(b\"\\0\" + struct.pack(\"<9f\", *p[\"cframe\"][3:12]) for p in parts)\ncf += b\"\".join(fl([p[\"cframe\"][i] for p in parts]) for i in range(3))\nbody += prop(1, \"CFrame\", 0x10, cf)\ncol = [[max(0, min(255, round(c * 255))) for c in p[\"color\"]] for p in parts]\nbody += prop(1, \"Color3uint8\", 0x1A, b\"\".join(bytes(c[i] for c in col) for i in range(3)))\nbody += prop(1, \"Material\", 0x12, inter([MAT.get(p.get(\"material\"), 256) for p in parts]))\nbody += prop(1, \"shape\", 0x12, inter([SHAPE.get(p.get(\"shape\"), 1) for p in parts]))\nbody += prop(1, \"Transparency\", 4, fl([p.get(\"transparency\", 0.0) for p in parts]))\nbody += prop(1, \"Reflectance\", 4, fl([p.get(\"reflectance\", 0.0) for p in parts]))\nbody += prop(1, \"Anchored\", 2, bytes(1 if p.get(\"anchored\", True) else 0 for p in parts))\nbody += chunk(b\"PRNT\", b\"\\0\" + struct.pack(\"<I\", total) + refs([0] + ids) + refs([-1] + [0] * n))\nbody += b\"END\\0\" + struct.pack(\"<III\", 0, 9, 0) + b\"</roblox>\"\nhdr = b\"<roblox!\\x89\\xff\\r\\n\\x1a\\n\" + struct.pack(\"<HiiII\", 0, 2, total, 0, 0)\nopen(out, \"wb\").write(hdr + body)\nprint(\"wrote\", out, len(hdr + body), \"bytes\")\nEOF\npython3 -I /tmp/work/scripts/make_rbxm.py /tmp/work/scene_fixed.json yard.rbxm; xxd yard.rbxm | head -5"
+ ],
+ "files": [
+  "yard.png",
+  "yard.rbxm",
+  "scene.json"
+ ],
+ "scene_sha": "c5064b7cb2e5f39d35834733d64f7a47972df9e47b6a990856bb3664560b39ca",
+ "error": ""
+}

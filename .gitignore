@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+*.blend
+*.blend1
+dumps/
+frames/
+out/
+.DS_Store
+skills/rbx2blend/dev/
+evals/skill/runs/**/transcript.jsonl
+evals/skill/stress/runs/**/transcript.jsonl
+.venv/
+venv/
+env/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+# render outputs from the quick start (the committed demo lives in docs/)
+/still.png
+/clip.gif
+/clip.mp4
+/scene.png

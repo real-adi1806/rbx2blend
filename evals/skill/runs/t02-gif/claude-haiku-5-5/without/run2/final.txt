@@ -1,0 +1,5 @@
+I made `clip.gif` in this folder: 480×270 (the 480-pixel width you asked for, at the scene's 16:9 ratio), 48 frames at 24 fps, about 2 seconds, 884 KB. I checked the file size, frame count and frame rate, and looked at one frame. It shows a block robot standing in front of a wedge ramp, with a blue cylinder and a grey ball off to the side, a dark lamp post on the right, and the camera moving in on the scene.
+
+The scene has 25 parts, 6 joints, 3 welds, 2 lights and a moving camera. The `check` command reported no warnings. The render reported no problems.
+
+**Has the Studio script been tested?** No. The README says the Studio script "has not been run in Studio in this form." It is written for Lua 5.1, and the author expects small fixes the first time it runs on a real place. The Blender side has imported real Studio dumps, but those came from an earlier version of the script, and I could not run Studio here. Expect to debug the export step when you first run it. The `dumps/` folder and `scene.json` names used in the README's steps are the ones to watch.

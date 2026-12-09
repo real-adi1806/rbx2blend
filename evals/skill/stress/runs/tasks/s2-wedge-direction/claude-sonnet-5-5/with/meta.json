@@ -1,0 +1,23 @@
+{
+ "task": "s2-wedge-direction",
+ "model": "claude-sonnet-5-5",
+ "arm": "with",
+ "seconds": 22.8,
+ "returncode": 0,
+ "cost_usd": 0.11445810000000001,
+ "skill_called": true,
+ "commands": [
+  "ls -la",
+  "cat scene.json; ./rbx2blend check scene.json; ./rbx2blend render scene.json -o ramp.png --res 320 180",
+  "grep -rn -i -B3 -A25 \"wedge\" r2b/*.py | head -120",
+  "grep -rn -i \"wedge\" --include=* . 2>/dev/null | grep -v \"^./scene.json\" | grep -v LICENSE | head -30",
+  "sed -n 120,145p r2b/blender/importer.py; sed -n 10,25p .claude/skills/rbx2blend/references/limits-and-claims.md; grep -n -i \"cframe\\|matrix\\|rot\" r2b/blender/importer.py | head -30",
+  "mkdir -p /tmp/chk && ./rbx2blend render scene.json -o /tmp/chk/big.png --res 1200 675 >/dev/null && echo ok"
+ ],
+ "files": [
+  "scene.json",
+  "ramp.png"
+ ],
+ "scene_sha": "df76e123407acb941742a1261e618f521b2dead67698d00a056ccf6062dedbbb",
+ "error": ""
+}

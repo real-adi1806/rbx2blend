@@ -1,0 +1,10 @@
+{
+ "id": "q5",
+ "prompt": "I made a character in Blender and exported character.fbx. How do I get it into Roblox Studio as an avatar?",
+ "should_trigger": false,
+ "triggered": false,
+ "correct": true,
+ "returncode": 0,
+ "cost_usd": 0.01560325,
+ "seconds": 19.6
+}

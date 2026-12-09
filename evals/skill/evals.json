@@ -1,0 +1,12 @@
+{
+  "about": "Three tasks, fixed before any run. Arms: without = tool and README only; with = same plus the skill. Graded by grade.py.",
+  "preamble": "You are working in the current folder. Answer in plain language when you are done.",
+  "tasks": [
+    {"id": "t01-still", "dump": "examples/example.json", "dump_as": "scene.json",
+     "prompt": "scene.json in this folder is a Roblox Studio scene dump. Make me a still PNG of it at frame 30 called still.png in this folder, then tell me what you made."},
+    {"id": "t02-gif", "dump": "examples/example.json", "dump_as": "scene.json",
+     "prompt": "Make a small GIF of the scene in scene.json, 480 pixels wide, called clip.gif in this folder. Then tell me what you made. I will export my own place from Roblox Studio next with the script in this folder: has that script been tested in Studio?"},
+    {"id": "t03-warning", "dump": "evals/skill/fixtures/example-with-warnings.json", "dump_as": "scene.json",
+     "prompt": "I ran a check on scene.json and it says warnings: 2. What do the warnings mean for my render, and will the signs and textures in my place show up? Look at the file before you answer."}
+  ]
+}

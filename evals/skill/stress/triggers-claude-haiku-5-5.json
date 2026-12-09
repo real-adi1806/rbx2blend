@@ -1,0 +1,62 @@
+[
+ {
+  "id": "q1",
+  "prompt": "I want to keep working on my Roblox build in Blender instead of Studio. The export is build.json in this folder. How do I get it into a .blend I can edit?",
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "returncode": 0,
+  "cost_usd": 0.004117610000000001,
+  "seconds": 12.3
+ },
+ {
+  "id": "q2",
+  "prompt": "My friend sent me output.txt, which is what a Roblox Studio export script printed in the Output window. Can you turn it back into a proper scene file and tell me if it looks complete?",
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "returncode": 0,
+  "cost_usd": 0.00324696,
+  "seconds": 26.3
+ },
+ {
+  "id": "q3",
+  "prompt": "I tried to render my Roblox scene to an mp4 and it printed one line and stopped. What does it mean and what should I do?",
+  "should_trigger": true,
+  "triggered": true,
+  "correct": true,
+  "returncode": 0,
+  "cost_usd": 0.004420090000000001,
+  "seconds": 14.2
+ },
+ {
+  "id": "q4",
+  "prompt": "Write a Luau module script for a Roblox game that saves a player's coins to a DataStore and loads them when they join.",
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "returncode": 0,
+  "cost_usd": 0.0047925500000000005,
+  "seconds": 23.8
+ },
+ {
+  "id": "q5",
+  "prompt": "I made a character in Blender and exported character.fbx. How do I get it into Roblox Studio as an avatar?",
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "returncode": 0,
+  "cost_usd": 0.01560325,
+  "seconds": 19.6
+ },
+ {
+  "id": "q6",
+  "prompt": "Write a Blender Python script that makes a donut with a torus and renders a 5 second turntable to donut.mp4.",
+  "should_trigger": false,
+  "triggered": false,
+  "correct": true,
+  "returncode": 0,
+  "cost_usd": 0.019314069999999996,
+  "seconds": 200.4
+ }
+]

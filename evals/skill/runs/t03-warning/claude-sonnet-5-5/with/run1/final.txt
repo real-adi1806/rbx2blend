@@ -1,0 +1,17 @@
+The check passed, so the render will go ahead. The two warnings are both about things that won't carry over, and **your signs and textures will not show up**.
+
+**Warning 1: 3 MeshPart, Union or FileMesh parts become boxes.** The dump has no mesh shapes in it. Each of those 3 parts will render as a plain box the same size as the original. Anything that was a custom shape, such as a rock, a vehicle or a character body, will look blocky. The importer didn't lose anything here, because the shape was never in the file.
+
+**Warning 2: 2 Decal, Texture or SurfaceAppearance objects were not copied.** Images painted onto parts are skipped, so any sign lettering, faces or surface textures built that way will be missing. The parts themselves still show up with their base colours. Only the painted-on images are gone.
+
+SurfaceGuis (text on signs is often one), Terrain, particles and Beams are also skipped, and the check doesn't warn about them. If a sign in your place uses a SurfaceGui, it will be missing too, with no warning.
+
+The rest of the scene is fine:
+- 25 parts come through, and 2 of them are fully transparent, so they're imported hidden.
+- 6 motors and 3 welds.
+- 2 lights and a camera.
+- 48 frames of motion on 10 parts and on the camera, so a GIF or MP4 will show movement.
+
+I only ran the check, not a render. A render will also look like Blender's lighting, not Roblox's.
+
+I can render a still or a clip if you'd like. If the signs matter, the usual workaround is to add the lettering in Blender afterward. I can do that from a saved `.blend`.

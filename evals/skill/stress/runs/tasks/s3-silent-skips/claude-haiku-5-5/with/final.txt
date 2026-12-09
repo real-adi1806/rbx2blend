@@ -1,0 +1,23 @@
+I rendered it to `shop.png` (480×270, EEVEE, 16 samples). The file exists and I looked at it. It shows the ground, the shop box, a dark blue sign, a red car body, and a grey statue. The car's wheel is too small to make out.
+
+**What you will see**
+- The ground, shop walls, sign and door, as plain coloured boxes at their sizes and positions.
+- The car body and one wheel, as red and black boxes. The car is not a model.
+- The statue, as a grey box.
+
+**What you will not see**
+- **The sign's big text.** The dump has no SurfaceGui data. The sign is a flat blue block with no writing.
+- **The fire effect by the door.** Particle emitters are not in the dump, so there is no fire.
+- **The invisible triggers.** `ShopZone` and `DoorZone` are transparent, and they are not drawn. That is correct, but it also means you cannot check their placement from this image.
+- **Any meshes, textures or decals.** Nothing is drawn with its real shape or surface.
+- **Roblox's lighting.** This is Blender's EEVEE look, so colours and brightness are not a match for Studio.
+
+**The warnings**
+- `3 MeshPart, Union or FileMesh part(s) are boxes of their size.` These are the car body, the wheel and the statue. Each one became a box of its bounding size.
+- `4 Decal, Texture or SurfaceAppearance object(s) not copied.` The dump counts four of these, but `scene.json` does not list them one by one, so I cannot say which parts they belonged to. None of them appear in the render.
+
+**`hidden_parts` is 2**
+The check reports 2 hidden parts. The only transparent parts in the dump are the two trigger zones, so those are probably what it counts. I did not read the reference that defines this count, so treat that as my inference.
+
+**The dump may be incomplete**
+`scene.json` holds 9 parts and is about 2 KB. Your place likely has more objects than that, and I cannot tell from here which ones the dump script skipped. If the sign text, the fire or other parts matter, check the dump script's output and what it included.

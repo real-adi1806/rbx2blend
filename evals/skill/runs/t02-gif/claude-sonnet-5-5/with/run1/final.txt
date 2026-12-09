@@ -1,0 +1,12 @@
+I made `clip.gif` in this folder. It's 480×270 pixels, 48 frames at 24 fps, so it runs about 2 seconds, and the file is about 884 KB.
+
+I checked `scene.json` first and it had no warnings. The scene has 25 parts: blocks, balls, cylinders and one wedge. Two of the parts are hidden. It also has 6 motors, 3 welds and 2 lights. 10 parts and the camera are animated, so the GIF shows real motion. It was rendered with Blender's EEVEE engine at 16 samples, and the importer reported no notes.
+
+- **Meshes and textures:** meshes and textures don't come through. Any MeshParts or Unions would show up as plain boxes.
+- **Look:** the look is Blender's, not Roblox's. The light and sun strength are starting values, not a match to what you see in Studio.
+
+**Has the Studio script been tested in Studio?** No. `roblox/dump_scene.luau` has not been run in Studio in its current form. It parses as Lua 5.1, and the Blender side is tested, but expect to fix a few small things the first time you run it.
+
+To run it, start `./rbx2blend receive --dir dumps` in a terminal. Then paste the script into Studio's Command Bar. If Studio can't send the data out, set `SEND = "print"` in the script. Then run `./rbx2blend join output.txt` on the printed output.
+
+Only dump parts you made yourself, because of Roblox's terms.

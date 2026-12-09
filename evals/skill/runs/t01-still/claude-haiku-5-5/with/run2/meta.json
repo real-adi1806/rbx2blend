@@ -1,0 +1,11 @@
+{
+ "task": "t01-still",
+ "model": "claude-haiku-5-5",
+ "arm": "with",
+ "run": 2,
+ "seconds": 9.2,
+ "returncode": 0,
+ "cost_usd": 0.0038919200000000005,
+ "skill_called": true,
+ "error": ""
+}

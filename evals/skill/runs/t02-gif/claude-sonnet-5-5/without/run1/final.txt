@@ -1,0 +1,7 @@
+I made `clip.gif` in this folder. It is 480×270 pixels, 48 frames at 24 fps (2 seconds), and about 0.9 MB. I rendered it from `scene.json` with the `rbx2blend` tool in this folder, using Blender. Blender took about 10 seconds. The check on `scene.json` found no warnings.
+
+I looked at two frames. The scene has a blocky robot with an antenna and an orange torso, and in the second frame it has an arm raised. It also has a brown wooden ramp, a blue barrel, a pink glowing strip, a dark lamp post with a round light, and a grey ball that rolls into view. The camera moves in slowly, and everything is drawn on a grey-green ground. I only checked two frames, not the whole animation.
+
+**Has the Studio script been tested in Studio?** No. The README says it plainly: "The Studio script has not been run in Studio in this form." It only passes a syntax check (it parses as Lua 5.1). An earlier version of the script produced real Studio dumps that the Blender side imported. The tests in this folder use dumps made by Python instead. The README also says to expect to fix small things the first time you run it on a real place.
+
+When you run it on your own place, you can use the `./rbx2blend join` command if Studio won't send the data to the receiver. Run `./rbx2blend check` on the dump before rendering. MeshParts, Unions and textures won't come through, because they are imported as plain boxes or skipped.

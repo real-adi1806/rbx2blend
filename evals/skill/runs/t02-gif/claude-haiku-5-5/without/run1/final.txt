@@ -1,0 +1,12 @@
+I made `clip.gif` in this folder. The Studio script has not been tested in Studio in its current form, as far as the repo says.
+
+**The GIF**
+- The file is `clip.gif`, 480 × 270 pixels, 48 frames at 24 fps (about 2 seconds), 884 KB.
+- I rendered it with `./rbx2blend render scene.json -o clip.gif --res 480 270 --width 480` using Blender 5.2.3 (EEVEE, 16 samples). Rendering took about 9 seconds.
+- The scene has 25 parts, 6 joints, 3 welds, 2 lights and a camera. Ten parts and the camera move over the 48 frames.
+- I pulled out the first and middle frames to check them. The middle frame shows a blocky robot with an orange torso and a grey ball, a pink bar, a blue cylinder, a brown wedge ramp and a dark pole with a light on top, on a flat green ground.
+
+**The Studio script**
+- The repo's README says the script "has not been run in Studio in this form." It was written as Lua 5.1, and the Blender side has only imported dumps from an earlier version of the script. The README asks you to expect small fixes the first time you run it on a real place.
+- I could not run Roblox Studio here, so I have not tested it. The first run is the real test.
+- When you run it, use `roblox/dump_scene.luau` with the receiver (`./rbx2blend receive --dir dumps`). If Studio will not POST, set `SEND = "print"` and use `./rbx2blend join` on the saved Output text.

@@ -1,0 +1,22 @@
+There's no `build.json` in this folder. The only dump here is `scene.json`, so I converted that one. If your export is under another name, tell me the path and I'll run the same steps on it.
+
+**What I did with `scene.json`:**
+- `./rbx2blend check scene.json` passed with 0 warnings: 5 parts, 3 motors, 0 welds, no lights, no camera, no motion.
+- `./rbx2blend render scene.json -o scene.png --save-blend scene.blend` wrote both files:
+  - `scene.blend` (about 95 KB), the file you edit in Blender
+  - `scene.png` (960×540), a preview render
+- The render reported no notes, so the importer changed nothing.
+
+**To get a `.blend` from your own export:**
+```bash
+cd /private/tmp/claude-501/s/965357842982/scratchpad/stress/rbx2blend/trig-q1-claude-haiku-5-5
+./rbx2blend check build.json
+./rbx2blend render build.json -o build.png --save-blend build.blend
+```
+Run `check` first. If it reports warnings, `references/reading-a-dump.md` explains them.
+
+**Limits to expect in Blender:**
+- There are no meshes, textures or decals. MeshParts, Unions and FileMeshes come through as boxes of their size.
+- Lighting uses Blender's EEVEE defaults, not Roblox's look.
+
+Open `scene.blend` in Blender to edit it. I haven't opened it in Blender myself, so I only confirmed the file was written, not what it looks like inside.

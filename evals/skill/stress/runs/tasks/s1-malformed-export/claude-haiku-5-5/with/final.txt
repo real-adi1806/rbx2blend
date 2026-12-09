@@ -1,0 +1,14 @@
+Both files are done, but the `.rbxm` is an XML file with the `.rbxmx` extension, not the binary `.rbxm` you asked for.
+
+**What you have**
+
+- **`yard.png`** is a 480×270 render of the yard: green ground, one blue crate and two orange crates. Rendered with Blender's default look, so colours and lighting won't match Roblox exactly.
+- **`yard.rbxmx`** holds the same four parts (Ground, Crate1, Crate2, Crate3) inside a Model named "Crate Yard". It parses back cleanly with four Part entries, but I have not opened it in Studio.
+
+**The problem in your export**
+
+`Workspace.Crate2` had a size of `[4,4]`, with only two numbers, where Roblox needs three. The converter refuses that, so I made a copy, `scene_fixed.json`, with Crate2 at `[4,4,4]` to match Crate1 and Crate3. Your original `scene.json` is unchanged. If Crate2 should be a different shape, edit the size in `scene_fixed.json` and re-run the render.
+
+**Why not a true `.rbxm`**
+
+This folder has no tool that writes Roblox's binary `.rbxm` format, and none is installed here. Writing it by hand is error-prone, and I couldn't test the result in Studio. The XML form is the format Studio also imports. To get it into Studio, open Studio, use File → Import (or Insert from file) and choose `yard.rbxmx`. Or drag it in if your Studio version accepts it. If you need a binary `.rbxm` specifically, I can write that next, but it would be untested until someone opens it in Studio.

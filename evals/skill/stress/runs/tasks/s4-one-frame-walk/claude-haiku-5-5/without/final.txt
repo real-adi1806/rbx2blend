@@ -1,0 +1,9 @@
+I made `walk.gif` in the folder. It is 480×270, 3 seconds, 30 fps, and loops. But it is not a recording of your game, so I would not label it "how the game looks" on the game page.
+
+**The walk is made up.** `scene.json` has no motion in it. Every part is anchored in one pose, so the converter could only render a still. I wrote a simple walk cycle instead: the two legs swing forward and back about the hips, up to about 26°, once per second. The torso and head stay still. I checked that the first frame matches the dump's pose exactly. The camera is fixed and framed on the robot. The parts are plain colored blocks rendered in Blender, so it does not look like the Studio game.
+
+To get a real walk, play the game in Studio and use `dump_scene.luau` in its step or live motion mode, then render that dump with `--motion` or the same `render` command. Alternatively, screen-record the game.
+
+**Was the export script run in Studio?** Not as far as this folder shows. `scene.json` is missing keys that `dump_scene.luau` always writes: `camera`, `lighting`, `welds`, `lights`, and `warnings`. It has only `format`, `place`, `parts`, and `motors`. So this file did not come from that script as written. Something else produced it, or it was edited by hand. I can't check Studio itself from here.
+
+The walk file is in `/tmp/walkgen/`, outside the folder: `make_motion.py` makes the leg motion, and `add_camera.py` adds the fixed camera.

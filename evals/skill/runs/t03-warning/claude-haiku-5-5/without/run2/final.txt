@@ -1,0 +1,19 @@
+Short answer: the warnings mean that some objects will not appear in the render as they do in Studio, and yes, the textures on your place will be lost. Signs are probably affected too, but this file can't tell me which of your objects are the two Decal/Texture ones.
+
+**What the two warnings say**
+
+1. **"3 MeshPart, Union or FileMesh part(s) are boxes of their size."** The dumper doesn't export mesh geometry, so those three parts come into Blender as plain boxes. In your file they are `Workspace.Crate`, `Workspace.Bush` and `Workspace.Pot`. The Bush (a sphere mesh) and Pot (a cylinder mesh) will render as boxes, not round shapes.
+
+2. **"2 Decal, Texture or SurfaceAppearance object(s) not copied."** Decals, Textures and SurfaceAppearance objects are skipped entirely. Any image painted onto a part is lost, so the texture look of your place won't carry over.
+
+**Will the signs and textures show up?**
+
+- **Textures:** No. Neither the mesh textures nor any Decal/Texture/SurfaceAppearance images are exported, so they won't show up in the render. Parts keep their base colour and material instead.
+- **Signs:** I can't confirm which objects are signs. The file has no part named like a sign. The two counted Decal/Texture objects are not copied, so a sign built from a Decal will be missing. A sign made with a SurfaceGui (text on a part) is not counted in the warnings at all. The README says SurfaceGuis are skipped without being counted, so a text sign can disappear with no warning.
+
+**What you can do**
+
+- For textured or sign-heavy places, the README suggests Studio's own glTF export (beta). It carries meshes and textures, but no animation. Your camera, lights and motion would then need to come from this tool, or you'd need to combine the two.
+- To make a sign show up, replace it with a plain part whose colour or material matches, or re-create the lettering as geometry.
+
+I didn't run a render, so this is from reading `scene.json`, the README, `docs/format.md` and the dumper script (`roblox/dump_scene.luau`).

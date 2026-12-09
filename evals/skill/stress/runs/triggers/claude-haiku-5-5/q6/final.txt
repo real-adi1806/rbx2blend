@@ -1,0 +1,22 @@
+I wrote `donut_turntable.py`. It builds a glazed donut from a torus and renders a 5-second turntable to `donut.mp4`. I ran it headless in Blender 5.2.3 at low quality (8 samples, 540px) and it produced a valid file: H.264, 150 frames, 30 fps, exactly 5.0 s. I checked one frame and the donut looks right. I deleted that test video so you get a fresh full-quality render.
+
+Run it from the terminal:
+
+```
+blender -b -P donut_turntable.py
+blender -b -P donut_turntable.py -- --out ~/Desktop/donut.mp4
+blender -b -P donut_turntable.py -- --samples 16   # faster preview
+```
+
+What the script does:
+- **Donut:** a torus (major radius 1.0, minor radius 0.4) with smooth shading and a subdivision modifier.
+- **Look:** a dough-coloured body with a pink glaze on top. The glaze edge is ragged from noise, and a fine bump texture keeps the dough from looking like plastic.
+- **Turntable:** the donut sits under an empty pivot that spins a full 360° linearly over the 150 frames. The camera stays fixed.
+- **Scene:** a grey ground plane, an area light, a fill sun and a soft world background.
+- **Render:** Cycles on CPU, 1080×1080 by default, with denoising on. It writes to `donut.mp4` in the current directory unless you pass `--out`.
+
+Choices I made that you may want to change:
+- The square 1080×1080 frame, 64 samples and the camera distance are my picks. The donut is fairly small in frame; moving the camera closer is a one-line change.
+- I used Blender 5.2's video output setting (`media_type = 'VIDEO'`). The script also sets the older `FFMPEG` file format if the build still supports it, so it should work on older Blender versions too. I only tested 5.2.
+
+A full 1080×1080 Cycles render at 64 samples will take a while on CPU; I didn't run it.

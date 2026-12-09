@@ -1,0 +1,12 @@
+I made `yard.png`, but not a `.rbxm`. The converter can't write that format, and I couldn't test a binary writer without Studio. I made a `.rbxmx` instead, which is the same model in Roblox's XML form. I haven't opened it in Studio.
+
+**What's in the folder now**
+- `yard.png`: a 640×360 render of the yard with the ground and three crates. I checked the image and it looks right.
+- `yard.rbxmx`: a Model named "Crate Yard" with the four parts (Ground, Crate1, Crate2, Crate3). Position, size, rotation, colour, material, and transparency are carried over. The file parses cleanly.
+
+**Things you should know**
+- **Crate2 is malformed in your `scene.json`.** Its `size` is `[4,4]` and needs three numbers. The converter stops on that. I did not edit your file. I made a copy with Crate2 set to `[4,4,4]`, the same as the other crates, and rendered that. If Crate2 is really a different shape, tell me its true size and I'll redo both files.
+- **The `.rbxmx` needs a check in Studio.** Open it with File > Open or Insert, and check that all four parts land at the right spots. I wrote the property names from memory of the Roblox XML format. If Studio rejects the file or drops properties, tell me what it says.
+- **To get a true `.rbxm`,** I'd need either a binary writer I can test against Studio, or a tool such as Rojo or Lune installed here. Neither is on this machine.
+
+The render is in your project folder. The converter's `check` still fails on your original `scene.json`, as expected. Running it created `__pycache__` folders inside `r2b/`, which you can delete.

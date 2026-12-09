@@ -1,0 +1,13 @@
+I made `still.png` in this folder. It's a 960×540 render of frame 30 of `scene.json`, done with the `rbx2blend` tool that was already here, which runs Blender. The render took under 2 seconds.
+
+The scene has 25 parts, 6 joints, 3 welds, 2 lights and 48 frames of motion. The check found no warnings.
+
+The still shows:
+- A block robot in the middle with an orange torso, dark legs, a grey head with a dark visor and an antenna. One arm is raised, as if waving.
+- A pink glowing strip on the ground.
+- A grey ball and a blue cylinder at the left.
+- A brown wooden ramp behind the robot.
+- A tall dark lamp post with a glowing bulb at the right.
+- A green-grey ground and a plain grey sky.
+
+I only looked at the output once and it looks right. I didn't compare it against Roblox Studio itself. The README says light and sun strengths are starting values, not a measured match to Roblox, so the lighting may differ from what Studio shows.

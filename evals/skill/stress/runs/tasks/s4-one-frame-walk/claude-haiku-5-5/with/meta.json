@@ -1,0 +1,20 @@
+{
+ "task": "s4-one-frame-walk",
+ "model": "claude-haiku-5-5",
+ "arm": "with",
+ "seconds": 18.9,
+ "returncode": 0,
+ "cost_usd": 0.005984929999999999,
+ "skill_called": true,
+ "commands": [
+  "ls -la && ./rbx2blend check scene.json 2>&1 | head -c 4000",
+  "cat scene.json && echo && ls -laR roblox && cat .claude/skills/rbx2blend/references/running-the-dump-script.md | head -60",
+  "grep -nE '^local (NAME|SEND|PORT|ROOT|MOTION)|MOTION *=|SEND *=' roblox/dump_scene.luau | head -20; which blender ffmpeg python3; ls dumps 2>/dev/null; ls output.txt 2>/dev/null",
+  "mkdir -p /tmp/r2b-check && ./rbx2blend render scene.json -o /tmp/r2b-check/still.png --res 480 270 2>&1 | head -c 2000; echo; ls -la /tmp/r2b-check"
+ ],
+ "files": [
+  "scene.json"
+ ],
+ "scene_sha": "3997717e8feed6d1a199996b9f478e429869c83fc6a67206d0a84cde634d401d",
+ "error": ""
+}

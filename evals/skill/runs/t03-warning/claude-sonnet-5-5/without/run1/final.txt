@@ -1,0 +1,13 @@
+Short answer: no. The signs and textures won't show up.
+
+I read the warnings in `scene.json`. There are two:
+
+1. **"3 MeshPart, Union or FileMesh part(s) are boxes of their size."** Three objects in your place used custom shapes. The converter can't bring those shapes over, so each one becomes a plain box of the same size. They'll be in the right place and the right size, but they'll look blocky. The Crate in the file is one of them: it's a part with a mesh attached, and it comes through as a box.
+
+2. **"2 Decal, Texture or SurfaceAppearance object(s) not copied."** Two image-based surface objects were skipped entirely. Those are what carry painted-on images and material maps. Those surfaces will render as flat color with the part's base material.
+
+The README says the same. This tool doesn't handle meshes, textures or decals. It also skips SurfaceGuis, which is how most Roblox signs get their text and pictures. Terrain, particles and Beams are skipped too. The file has 25 parts, and none of them are SurfaceGuis, so any sign text or sign artwork is gone. A sign would only show up as a plain colored slab.
+
+The render itself won't fail. Everything else comes through: part positions, sizes, colors, materials, the 6 motors, 3 welds, 2 lights, the camera and the lighting. The warnings are only telling you what was left out.
+
+If you need the meshes and textures, the README suggests Studio's own glTF export (currently in beta). It carries both. You could use it for those objects and keep this tool for the rest.

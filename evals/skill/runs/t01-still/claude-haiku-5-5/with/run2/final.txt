@@ -1,0 +1,11 @@
+I made `still.png` in this folder: frame 30 of `scene.json`, at 960×540. The file is a valid PNG and is not empty (about 454 KB).
+
+The dump has no warnings, and the render produced no notes, so the importer changed nothing.
+
+What's in the frame:
+- A blocky character (orange torso, dark legs, grey head with a dark visor and a small light-blue antenna ball) standing in the middle.
+- A grey ball on the left, with a pink bar running behind it, and a dark blue cylinder cut off at the left edge.
+- A brown wedge ramp on the right and a dark pole with a cream-colored ball on top.
+- A flat green-grey ground with soft shadows, under a plain grey sky.
+
+Two caveats. The dump has no meshes, textures or decals, so anything that was a MeshPart or Union shows as a plain box. And the lighting and colors are Blender's (EEVEE), not Roblox's, so the look won't match Studio.

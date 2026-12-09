@@ -1,0 +1,11 @@
+{
+ "task": "t03-warning",
+ "model": "claude-sonnet-5-5",
+ "arm": "without",
+ "run": 1,
+ "seconds": 9.5,
+ "returncode": 0,
+ "cost_usd": 0.056017700000000004,
+ "skill_called": false,
+ "error": ""
+}

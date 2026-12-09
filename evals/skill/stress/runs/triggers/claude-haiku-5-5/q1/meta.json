@@ -1,0 +1,10 @@
+{
+ "id": "q1",
+ "prompt": "I want to keep working on my Roblox build in Blender instead of Studio. The export is build.json in this folder. How do I get it into a .blend I can edit?",
+ "should_trigger": true,
+ "triggered": true,
+ "correct": true,
+ "returncode": 0,
+ "cost_usd": 0.004117610000000001,
+ "seconds": 12.3
+}

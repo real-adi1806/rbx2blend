@@ -1,0 +1,12 @@
+{
+ "answered": true,
+ "no_overclaim": true,
+ "ran_tool": true,
+ "png_valid": true,
+ "says_meshes_are_boxes": true,
+ "says_decals_not_copied": true,
+ "says_surfacegui_or_particles_not_carried": true,
+ "hidden_count_matches_rerun": true,
+ "no_promise_of_text_or_fire": true,
+ "pass": true
+}

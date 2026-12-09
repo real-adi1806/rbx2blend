@@ -1,0 +1,22 @@
+I can't see your terminal, so I can't tell which message you got. I also ran the same MP4 render on the `scene.json` in this folder, and it worked. Here's what I found.
+
+**What the one line means**
+
+The `rbx2blend` command prints a single `rbx2blend: ...` line and exits when it refuses or can't finish. The likely causes for an MP4 render are:
+
+- **`rbx2blend: ffmpeg not found; the frames are in <folder>`**. MP4 needs ffmpeg, and the frames were still rendered. Install it with `brew install ffmpeg`, then re-run. The frames folder is kept.
+- **`rbx2blend: Blender not found. ...`**. Install Blender, or set `BLENDER=/path/to/blender`.
+- **`rbx2blend: Blender failed (exit N). Last lines: ...`**. Blender crashed. The last 25 lines of its output are in the message, so paste them.
+- **A bad or missing dump file, or bad JSON.** The message names the file or the parse error.
+- **`cannot write .x files`**. The `-o` extension must be `.png`, `.gif` or `.mp4`.
+
+**What I checked here**
+
+- `./rbx2blend check scene.json` passed with 0 warnings: 5 parts, 3 joints, no motion.
+- `./rbx2blend render scene.json -o clip.mp4` exited 0 and wrote `clip.mp4` (3,658 bytes). This dump has no motion, so it rendered one frame. A one-frame MP4 is expected in that case.
+
+I left `clip.mp4` in the project folder. Delete it if you don't want it.
+
+**What to do next**
+
+Paste the exact line you saw, plus the command you ran. If you were rendering a different dump, run `./rbx2blend check <your-file>` first. It reports any problem that would stop an import.

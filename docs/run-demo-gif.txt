@@ -1,0 +1,28 @@
+{
+ "dump": "example.json",
+ "objects": 25,
+ "joints": 6,
+ "lights": 2,
+ "motion": {
+  "frames": 48,
+  "keyed_objects": 10,
+  "camera_keyed": true
+ },
+ "sun": {
+  "sun_energy": 3.0,
+  "night": false
+ },
+ "engine": "BLENDER_EEVEE",
+ "res": [
+  480,
+  270
+ ],
+ "samples": 16,
+ "notes": [],
+ "setup_s": 0.04,
+ "frames_written": 48,
+ "fps": 24.0,
+ "render_s": 7.14,
+ "out": "docs/demo.gif"
+}
+./rbx2blend render examples/example.json -o docs/demo.gif --res 480 270  16  1.94s user 2.04s system 51% cpu 7.806 total

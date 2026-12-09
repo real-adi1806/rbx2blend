@@ -1,0 +1,19 @@
+I rendered it to `shop.png` (960×540), and it's a rough block version of your shop. Several things you described won't show up.
+
+**What you will see**
+- A green ground slab.
+- The shop as a plain beige box.
+- A flat dark-blue slab where the sign is.
+- A grey block for the statue.
+- A red block for the car.
+- The door is in the file. From this camera angle it's hard to make out.
+
+**What you won't see**
+- **Sign text:** the sign is only a blue slab. Neither the file nor the converter has any text, so SurfaceGui text isn't carried over. The "4 Decal, Texture or SurfaceAppearance not copied" warning is the closest hint, and it doesn't name SurfaceGui. So it may not cover your text at all.
+- **Car:** it's drawn as one red box, and the wheel is a separate small box. It doesn't look like a car. The warning "3 MeshPart, Union or FileMesh part(s) are boxes of their size" refers to the car body, the wheel and the statue. The car's shape and the statue's shape are both lost.
+- **Fire:** there is no fire. The file has no particle effect in it, and the converter doesn't handle particles. The scene also has no lights.
+- **Trigger zones:** they're invisible in the render. That's the `hidden_parts: 2` count: ShopZone and DoorZone, both fully transparent. Nothing is wrong there. It's just a count of parts the converter skips drawing, so the invisible zones can't be seen.
+
+**About the two warnings:** one is the mesh-as-box fallback, the other is the decals and textures not being copied. Neither one is an error, and the render worked.
+
+The converter only reads parts, so the sign text, the fire and the car's real shape would need to be handled some other way. For example, you could add the text in your own render, or bring the real car mesh into Blender separately. I haven't tried either.

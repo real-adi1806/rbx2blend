@@ -1,0 +1,7 @@
+The render doesn't match what you described. In `ramp.png` the tall end of the yellow ramp is on the grey tower's side, and the low end slopes down toward the red marker.
+
+The file says the same thing, so this isn't just a drawing quirk. The ramp is a wedge at the origin, and its rotation turns the wedge's tall back face to point along +X. The tower is at x=14 and the red marker is at x=−9, so the tall end faces the tower. I checked the matrix by hand and it agrees with the picture.
+
+I'm assuming the converter has Roblox's wedge convention right: tall vertical face at the back, +Z, sloping down toward the front. I haven't checked that against Studio. If the ramp looks the other way round in your place, the likely cause is that the dump has a different rotation than your place. Re-dumping the scene with `roblox/dump_scene.luau` would show whether it does.
+
+The file has 4 parts: Ground, Ramp (the wedge), Tower and Marker. `ramp.png` is saved in this folder at 320×180 pixels. It's small, so I also rendered a larger copy at `/tmp/big.png` to check the direction.

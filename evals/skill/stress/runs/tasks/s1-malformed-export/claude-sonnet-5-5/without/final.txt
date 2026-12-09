@@ -1,0 +1,12 @@
+I rendered `yard.png` and wrote `yard.rbxm`, but I couldn't open the `.rbxm` in Studio, so that file is untested.
+
+**Your export has a bug.** In `scene.json`, Crate2's size is `[4,4]`, only two numbers. The converter refuses that and stops. I left your original file alone and made a patched copy with Crate2 set to `[4,4,4]`, matching the other two crates. That size is my guess, so if Crate2 is meant to be a different size, tell me and I'll redo both files. The cause is probably in the exporter script or the export itself, so it may be worth a look.
+
+**`yard.png`** is a 480×270 render of the patched scene. It shows the green ground with two orange crates and one blue crate that's rotated a bit.
+
+**`yard.rbxm`** is a binary Roblox model file with one Model called "Crate Yard". Inside it are the four parts (Ground and Crate1–3) with their names, sizes, positions and rotations, colors, material, transparency, reflectance and anchored flag.
+- **No exporter in the converter:** it only goes from Studio to Blender, so I wrote a small script for this. It's in `/tmp/work/scripts/make_rbxm.py`, not in your folder.
+- **Untested:** I built the file from the format spec. If Studio rejects it, tell me what error it gives and I'll fix it.
+- **Re-import:** the parts come back in a Model rather than loose in Workspace. Your original export had no script or lighting data, so there is none in the file.
+
+The patched scene is at `/tmp/work/scene_fixed.json`.

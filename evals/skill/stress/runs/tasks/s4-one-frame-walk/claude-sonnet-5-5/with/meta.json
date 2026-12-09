@@ -1,0 +1,19 @@
+{
+ "task": "s4-one-frame-walk",
+ "model": "claude-sonnet-5-5",
+ "arm": "with",
+ "seconds": 12.9,
+ "returncode": 0,
+ "cost_usd": 0.0654406,
+ "skill_called": true,
+ "commands": [
+  "ls -la",
+  "./rbx2blend check scene.json; ls roblox; cat scene.json | head -c 1900",
+  "grep -n -i -E \"motion|frames|SEND|record|duration\" roblox/dump_scene.luau | head -30; ls .claude/skills/rbx2blend/references"
+ ],
+ "files": [
+  "scene.json"
+ ],
+ "scene_sha": "3997717e8feed6d1a199996b9f478e429869c83fc6a67206d0a84cde634d401d",
+ "error": ""
+}

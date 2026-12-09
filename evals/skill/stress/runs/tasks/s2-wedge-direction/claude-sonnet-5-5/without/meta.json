@@ -1,0 +1,22 @@
+{
+ "task": "s2-wedge-direction",
+ "model": "claude-sonnet-5-5",
+ "arm": "without",
+ "seconds": 21.7,
+ "returncode": 0,
+ "cost_usd": 0.09228900000000001,
+ "skill_called": false,
+ "commands": [
+  "ls -la; head -c 3000 scene.json; ls *.py README* 2>/dev/null",
+  "cat rbx2blend | head -80; ls r2b roblox; which blender",
+  "./rbx2blend render --help | tail -20; ./rbx2blend check scene.json; ./rbx2blend render scene.json -o ramp.png --width 320 2>&1 | tail",
+  "./rbx2blend render scene.json -o ramp.png --res 320 180 2>&1 | tail -3; file ramp.png",
+  "./rbx2blend render scene.json -o /tmp/big.png --res 1280 720 2>&1 | tail -1; grep -rn -i -B2 -A25 wedge r2b/blender/*.py | head -90"
+ ],
+ "files": [
+  "scene.json",
+  "ramp.png"
+ ],
+ "scene_sha": "df76e123407acb941742a1261e618f521b2dead67698d00a056ccf6062dedbbb",
+ "error": ""
+}

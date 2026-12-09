@@ -1,0 +1,11 @@
+{
+ "task": "t02-gif",
+ "model": "claude-haiku-5-5",
+ "arm": "without",
+ "run": 2,
+ "seconds": 25.3,
+ "returncode": 0,
+ "cost_usd": 0.00639449,
+ "skill_called": false,
+ "error": ""
+}

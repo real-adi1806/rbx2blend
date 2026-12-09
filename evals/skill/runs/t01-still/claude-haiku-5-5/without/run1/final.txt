@@ -1,0 +1,9 @@
+I rendered frame 30 of `scene.json` to `still.png` in the same folder (960×540, PNG, about 450 KB).
+
+The image shows a small block-built robot standing in the middle, with an orange torso, dark legs, a grey head with a visor, and a light-blue antenna ball. Around it:
+
+- **Left:** a dark blue cylinder lying on its side, partly cut off at the edge, and a pale grey ball rolling on the ground.
+- **Behind the robot:** a pink neon strip and a translucent light-blue glass box.
+- **Right:** a brown wooden wedge ramp and a tall dark pole with a cream-coloured light on top.
+
+The scene has 25 parts, 6 joints, 3 welds, 2 lights and a camera, plus 48 frames of motion. The render used the repo's `rbx2blend` tool with `--still 30`, so frame 30 is the one shown. The dump checker reported no warnings. The scene's ground and robot are plain boxes and primitives, with no meshes or textures.

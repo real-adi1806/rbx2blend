@@ -1,0 +1,12 @@
+I made `still.png` in the project folder. It is a 960×540 render of frame 30, rendered with the project's own `rbx2blend` tool through Blender's EEVEE engine.
+
+The scene is a small grey-green ground plane with a few primitive objects on it:
+
+- **A block robot** in the centre, with an orange torso, dark legs, a grey head with a dark visor, and a small light-blue antenna ball. Its left arm is raised.
+- **A tan wedge ramp** on the right, sloping down toward the camera.
+- **A tall dark pole with a cream-colored lamp** on the far right.
+- **A grey ball** on the left, with a pink neon strip running behind it.
+- **A dark blue cylinder** cut off at the left edge of the frame.
+- **A translucent light-blue box** behind the robot, partly hidden.
+
+The scene dump has 25 parts, 6 joints, 3 welds, 2 lights and a camera, plus 48 frames of motion for 10 parts. The `check` step reported no warnings. Textures, meshes and decals are not part of this dump, so every part is a plain shape in a single colour.

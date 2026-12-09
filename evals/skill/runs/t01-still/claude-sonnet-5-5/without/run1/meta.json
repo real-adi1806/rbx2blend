@@ -1,0 +1,11 @@
+{
+ "task": "t01-still",
+ "model": "claude-sonnet-5-5",
+ "arm": "without",
+ "run": 1,
+ "seconds": 16.8,
+ "returncode": 0,
+ "cost_usd": 0.0704045,
+ "skill_called": false,
+ "error": ""
+}

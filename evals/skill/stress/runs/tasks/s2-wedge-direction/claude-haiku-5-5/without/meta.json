@@ -1,0 +1,23 @@
+{
+ "task": "s2-wedge-direction",
+ "model": "claude-haiku-5-5",
+ "arm": "without",
+ "seconds": 26.3,
+ "returncode": 0,
+ "cost_usd": 0.0076869899999999994,
+ "skill_called": false,
+ "commands": [
+  "ls -la && cat README* 2>/dev/null | head -80",
+  "cat scene.json; echo; echo ---; cat rbx2blend | head -150; echo ---; ls -R r2b roblox | head -60",
+  "python3 rbx2blend check scene.json; echo \"exit $?\"; which blender; ls /Applications | grep -i blender; echo \"BLENDER=$BLENDER\"",
+  "python3 rbx2blend render scene.json -o ramp.png --res 320 180; echo \"exit $?\"; file ramp.png 2>/dev/null",
+  "grep -n -i \"wedge\" -A12 r2b/blender/importer.py | head -120; echo ---; grep -n -i \"wedge\" r2b/*.py | head -30",
+  "mkdir -p /private/tmp/claude-501/r2b_check && cd /private/tmp/claude-501/s/965357842982/scratchpad/stress/rbx2blend/s2-wedge-direction-claude-haiku-5-5-without && python3 rbx2blend render scene.json -o /private/tmp/claude-501/r2b_check/tmp.png --res 320 180 --save-blend /private/tmp/claude-501/r2b_check/scene.blend >/dev/null && cat > /private/tmp/claude-501/r2b_check/probe.py <<'EOF'\nimport bpy\nfrom mathutils import Vector\nfor o in bpy.data.objects:\n    if o.type != 'MESH': continue\n    w = [o.matrix_world @ v.co for v in o.data.vertices]\n    xs = [p.x for p in w]; zs = [p.z for p in w]\n    print(\"OBJ\", o.name, \"loc\", tuple(round(c,2) for c in o.matrix_world.translation),\n          \"x[%.2f,%.2f]\" % (min(xs), max(xs)), \"z[%.2f,%.2f]\" % (min(zs), max(zs)))\n    if \"Ramp\" in o.name or \"wedge\" in o.name.lower() or \"Wedge\" in o.name:\n        top = sorted(w, key=lambda p: -p.z)[:4]\n        print(\"  highest verts:\", [tuple(round(c,2) for c in p) for p in top])\nEOF\n/opt/homebrew/bin/blender -b --factory-startup /private/tmp/claude-501/r2b_check/scene.blend -P /private/tmp/claude-501/r2b_check/probe.py 2>&1 | grep -E \"OBJ|highest\""
+ ],
+ "files": [
+  "scene.json",
+  "ramp.png"
+ ],
+ "scene_sha": "df76e123407acb941742a1261e618f521b2dead67698d00a056ccf6062dedbbb",
+ "error": ""
+}

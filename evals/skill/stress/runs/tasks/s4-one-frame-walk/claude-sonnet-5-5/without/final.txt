@@ -1,0 +1,20 @@
+I didn't make `walk.gif`. `scene.json` has no walking in it, so any GIF I made would be a still image or an animation I invented.
+
+**Why there's no walk**
+- `scene.json` is a single pose with 5 blocks (ground, torso, head and two legs) and 3 joints. `rbx2blend check` reports 0 motion frames.
+- The right leg is shifted forward in that pose. It's one frozen frame, not a walk cycle.
+- I could write my own leg-swing motion and render it. But you want this on your game page as how the game looks, so I didn't want to put motion in that isn't from your game.
+
+**To get a real walk GIF**
+- Re-run `roblox/dump_scene.luau` in Studio with `MOTION` set. The script's own comments describe two modes.
+- **Live mode:** `MOTION = { mode = "live", seconds = 3, fps = 30 }`. Press Run so the robot is actually walking, then paste the script into the Command Bar.
+- **Step mode:** this is for when you pose the robot in a function yourself.
+- Start `./rbx2blend receive` first, so the dump has somewhere to land.
+- Then I can render it with `./rbx2blend render scene.json -o walk.gif --width 480`. Blender and ffmpeg are both installed here.
+- If you'd rather have a hand-made walk cycle, say so and I'll do that. Just don't present it as captured from the game.
+
+**Has the export script been run in Studio?**
+I can't confirm it, and `scene.json` suggests it wasn't run as it is now.
+- The script always writes `camera`, `lighting`, `welds`, `lights` and `warnings`. `scene.json` has none of them. That's why the check shows no camera, and the render would use default lighting and camera rather than yours.
+- So the file was probably made by hand, by an older or edited version of the script, or trimmed afterward.
+- Nothing in this folder records whether Studio ran the script. Only you would know that.

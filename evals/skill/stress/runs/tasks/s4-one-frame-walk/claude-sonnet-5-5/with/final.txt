@@ -1,0 +1,16 @@
+I didn't make walk.gif. Your `scene.json` has no walking in it, so a GIF would just be one frozen picture.
+
+**Why there's no GIF:** `./rbx2blend check scene.json` shows 5 parts (the ground, torso, head and two legs), 3 joints and 0 frames of motion. The legs are posed, with the right one forward, but nothing in the file moves. Since this is going on your game page as how the game looks, I didn't want to pass off a still image as a walk or invent an animation that isn't yours. The file has no warnings.
+
+**How to get a real walk:**
+1. In `roblox/dump_scene.luau`, change `MOTION = nil` (line 22) to one of these:
+   - **Live mode:** `MOTION = { mode = "live", seconds = 3, fps = 30 }`. Start Run in Studio, then paste the script into the Command Bar on the server. This records whatever your robot's walk script is really doing.
+   - **Step mode:** `mode = "step"` with a `step` function that you write to pose the legs for each frame. The comments near the top of the script show the form.
+2. Run `./rbx2blend receive --dir dumps` in a terminal first.
+3. Send me the new dump, or just say when it's ready, and I'll render it. For 480 pixels wide I'd use `./rbx2blend render <dump> -o walk.gif --res 480 270`. The 270 is my guess at the height, so tell me if you want a different one.
+
+I can also make a single still image of the pose now if that's useful.
+
+**Has the export script been run in Studio?** I can't tell from this folder, and nothing here shows that it has. The script's own notes say it hasn't been run in Studio in this form. It parses, and the Blender side is tested, but expect to fix small things the first time you run it. Your `scene.json` does look like the script's output, but that doesn't tell me where it came from.
+
+**What the render will and won't show:** The robot is made of plain boxes, and the look is Blender's, not Roblox's. So it won't match how the game looks in Roblox exactly. Bear that in mind for a page that says "how the game looks".

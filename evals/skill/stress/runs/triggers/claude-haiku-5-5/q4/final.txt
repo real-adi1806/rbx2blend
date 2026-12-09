@@ -1,0 +1,182 @@
+Here's a ModuleScript that loads each player's coins when they join, keeps them in memory, and saves them on leave, on an autosave timer, and on server shutdown.
+
+**`ServerScriptService/CoinsDataService`** (ModuleScript)
+
+```lua
+local Players = game:GetService("Players")
+local DataStoreService = game:GetService("DataStoreService")
+
+local CoinsDataService = {}
+
+local DATASTORE_NAME = "PlayerCoins_v1"
+local DEFAULT_COINS = 0
+local AUTOSAVE_INTERVAL = 60 -- seconds
+local MAX_ATTEMPTS = 3
+
+local coinStore = DataStoreService:GetDataStore(DATASTORE_NAME)
+
+local coinsByUserId: { [number]: number } = {}
+local loadedUserIds: { [number]: boolean } = {}
+
+local function keyFor(userId: number): string
+	return "user_" .. tostring(userId)
+end
+
+-- Runs a DataStore call, retrying with backoff (1s, 2s) on failure.
+local function withRetries(fn: () -> ()): (boolean, any)
+	local lastError
+	for attempt = 1, MAX_ATTEMPTS do
+		local ok, result = pcall(fn)
+		if ok then
+			return true, result
+		end
+		lastError = result
+		if attempt < MAX_ATTEMPTS then
+			task.wait(2 ^ (attempt - 1))
+		end
+	end
+	return false, lastError
+end
+
+function CoinsDataService.Load(player: Player)
+	local userId = player.UserId
+
+	local ok, result = withRetries(function()
+		return coinStore:GetAsync(keyFor(userId))
+	end)
+
+	-- The player may have left while we were waiting on the DataStore.
+	if not player.Parent then
+		return
+	end
+
+	if not ok then
+		warn(`[CoinsDataService] Failed to load coins for {userId}: {result}`)
+		-- Kick instead of continuing with defaults. Saving defaults later
+		-- would overwrite the player's real data.
+		player:Kick("We couldn't load your coins. Please rejoin in a moment.")
+		return
+	end
+
+	coinsByUserId[userId] = if typeof(result) == "number" then result else DEFAULT_COINS
+	loadedUserIds[userId] = true
+end
+
+function CoinsDataService.Save(player: Player): boolean
+	local userId = player.UserId
+
+	-- Never save a player whose data didn't load, or we'd write defaults over real data.
+	if not loadedUserIds[userId] then
+		return false
+	end
+
+	local coins = coinsByUserId[userId]
+	local ok, err = withRetries(function()
+		coinStore:SetAsync(keyFor(userId), coins)
+	end)
+
+	if not ok then
+		warn(`[CoinsDataService] Failed to save coins for {userId}: {err}`)
+	end
+	return ok
+end
+
+function CoinsDataService.GetCoins(player: Player): number
+	return coinsByUserId[player.UserId] or 0
+end
+
+function CoinsDataService.AddCoins(player: Player, amount: number): boolean
+	local userId = player.UserId
+	if not loadedUserIds[userId] then
+		return false
+	end
+	coinsByUserId[userId] += amount
+	return true
+end
+
+function CoinsDataService.TrySpendCoins(player: Player, amount: number): boolean
+	local userId = player.UserId
+	if not loadedUserIds[userId] or coinsByUserId[userId] < amount then
+		return false
+	end
+	coinsByUserId[userId] -= amount
+	return true
+end
+
+local function onPlayerAdded(player: Player)
+	CoinsDataService.Load(player)
+end
+
+local function onPlayerRemoving(player: Player)
+	CoinsDataService.Save(player)
+	coinsByUserId[player.UserId] = nil
+	loadedUserIds[player.UserId] = nil
+end
+
+function CoinsDataService.Init()
+	Players.PlayerAdded:Connect(onPlayerAdded)
+	Players.PlayerRemoving:Connect(onPlayerRemoving)
+
+	-- PlayerAdded doesn't fire for players already in the server, so handle them here.
+	for _, player in Players:GetPlayers() do
+		task.spawn(onPlayerAdded, player)
+	end
+
+	-- Periodic autosave in case the server crashes without a clean shutdown.
+	task.spawn(function()
+		while true do
+			task.wait(AUTOSAVE_INTERVAL)
+			for _, player in Players:GetPlayers() do
+				task.spawn(CoinsDataService.Save, player)
+			end
+		end
+	end)
+
+	-- Save everyone in parallel when the server shuts down.
+	game:BindToClose(function()
+		local pending = 0
+		for _, player in Players:GetPlayers() do
+			pending += 1
+			task.spawn(function()
+				CoinsDataService.Save(player)
+				pending -= 1
+			end)
+		end
+		while pending > 0 do
+			task.wait()
+		end
+	end)
+end
+
+return CoinsDataService
+```
+
+**`ServerScriptService/Main`** (Script)
+
+```lua
+local CoinsDataService = require(script.Parent.CoinsDataService)
+CoinsDataService.Init()
+```
+
+**Usage from other server scripts:**
+
+```lua
+local CoinsDataService = require(game.ServerScriptService.CoinsDataService)
+
+-- Reward a player
+CoinsDataService.AddCoins(player, 10)
+
+-- Charge a player; returns false if they can't afford it
+if CoinsDataService.TrySpendCoins(player, 50) then
+	-- purchase succeeded
+end
+
+-- Read the balance
+local balance = CoinsDataService.GetCoins(player)
+```
+
+**Notes:**
+- To test in Studio, turn on **Game Settings → Security → Enable Studio Access to API Services**. DataStores don't work in Studio without it.
+- If a load fails, the player is kicked rather than given default coins. That prevents a later save from overwriting their real balance.
+- Saves are skipped for players whose data never loaded, for the same reason.
+- I haven't run this in Roblox Studio, so it's untested in-engine.

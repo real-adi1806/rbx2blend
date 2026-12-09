@@ -1,0 +1,13 @@
+The render does not show the tall end the way you describe. In `ramp.png` the tall end is on the side toward the grey tower, and the thin end points toward the red marker.
+
+**Why:** The ramp's CFrame rotation puts its local +Z axis along world +X. The converter's wedge code (`r2b/blender/importer.py`, `_wedge`) treats +Z as the vertical back face, so the tall end lands at world +X, which is the tower's side (tower at x=14, marker at x=-9). I confirmed this visually with a 960 px check render in `/tmp/ramp_big.png`. At that size the thin point is clearly on the marker side. I only looked at the picture and did not measure the geometry.
+
+Two things could explain the mismatch, and I can't tell which from here:
+- The wedge's orientation in your Studio place may differ from what the dump recorded.
+- The converter's wedge convention may be backwards.
+
+To settle it, check in Studio which way the Ramp's slope descends relative to its `CFrame.LookVector`. If the slope descends toward `LookVector` (local -Z), then the tall end is at local +Z and the converter is probably right. In that case, compare the Ramp's actual CFrame with the one in `scene.json`.
+
+**Parts:** The file has 4 parts: Ground (Block), Ramp (Wedge), Tower (Block), and Marker (Block). The check reported no hidden parts, no warnings, and no joints or lights.
+
+**Output:** `ramp.png` was written in this folder at 320×180. The render had no notes. The Blender render took about 0.2 s.

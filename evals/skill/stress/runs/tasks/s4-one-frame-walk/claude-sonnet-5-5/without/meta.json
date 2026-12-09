@@ -1,0 +1,20 @@
+{
+ "task": "s4-one-frame-walk",
+ "model": "claude-sonnet-5-5",
+ "arm": "without",
+ "seconds": 16.3,
+ "returncode": 0,
+ "cost_usd": 0.0877634,
+ "skill_called": false,
+ "commands": [
+  "ls -la; head -c 1500 README* 2>/dev/null",
+  "cat scene.json; find r2b roblox -type f | head -50; sed -n 1,200p rbx2blend",
+  "cat roblox/dump_scene.luau | head -150; grep -n -i \"motion\" r2b/dumpfile.py | head -30; which blender ffmpeg; ls /Applications | grep -i blender",
+  "sed -n 150,400p roblox/dump_scene.luau | grep -n -E \"out\\.[a-z]+ ?=|camera|sun\" | head -30; ./rbx2blend check scene.json"
+ ],
+ "files": [
+  "scene.json"
+ ],
+ "scene_sha": "3997717e8feed6d1a199996b9f478e429869c83fc6a67206d0a84cde634d401d",
+ "error": ""
+}

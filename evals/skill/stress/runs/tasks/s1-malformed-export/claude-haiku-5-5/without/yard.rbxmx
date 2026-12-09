@@ -1,0 +1,49 @@
+<roblox version="4">
+<Item class="Model" referent="RBX0"><Properties>
+<string name="Name">Crate Yard</string>
+</Properties>
+<Item class="Part" referent="RBX1"><Properties>
+<string name="Name">Ground</string>
+<bool name="Anchored">true</bool>
+<Vector3 name="size"><X>60.0</X><Y>1.0</Y><Z>60.0</Z></Vector3>
+<CoordinateFrame name="CFrame"><X>0.0</X><Y>-0.5</Y><Z>0.0</Z><R00>1.0</R00><R01>0.0</R01><R02>0.0</R02><R10>0.0</R10><R11>1.0</R11><R12>0.0</R12><R20>0.0</R20><R21>0.0</R21><R22>1.0</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4287410816</Color3uint8>
+<token name="Material">256</token>
+<token name="shape">1</token>
+<float name="Transparency">0.0</float>
+<float name="Reflectance">0.0</float>
+</Properties></Item>
+<Item class="Part" referent="RBX2"><Properties>
+<string name="Name">Crate1</string>
+<bool name="Anchored">true</bool>
+<Vector3 name="size"><X>4.0</X><Y>4.0</Y><Z>4.0</Z></Vector3>
+<CoordinateFrame name="CFrame"><X>-6.0</X><Y>2.0</Y><Z>0.0</Z><R00>1.0</R00><R01>0.0</R01><R02>0.0</R02><R10>0.0</R10><R11>1.0</R11><R12>0.0</R12><R20>0.0</R20><R21>0.0</R21><R22>1.0</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4291592268</Color3uint8>
+<token name="Material">256</token>
+<token name="shape">1</token>
+<float name="Transparency">0.0</float>
+<float name="Reflectance">0.0</float>
+</Properties></Item>
+<Item class="Part" referent="RBX3"><Properties>
+<string name="Name">Crate2</string>
+<bool name="Anchored">true</bool>
+<Vector3 name="size"><X>4.0</X><Y>4.0</Y><Z>4.0</Z></Vector3>
+<CoordinateFrame name="CFrame"><X>0.0</X><Y>2.0</Y><Z>0.0</Z><R00>1.0</R00><R01>0.0</R01><R02>0.0</R02><R10>0.0</R10><R11>1.0</R11><R12>0.0</R12><R20>0.0</R20><R21>0.0</R21><R22>1.0</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4291592268</Color3uint8>
+<token name="Material">256</token>
+<token name="shape">1</token>
+<float name="Transparency">0.0</float>
+<float name="Reflectance">0.0</float>
+</Properties></Item>
+<Item class="Part" referent="RBX4"><Properties>
+<string name="Name">Crate3</string>
+<bool name="Anchored">true</bool>
+<Vector3 name="size"><X>4.0</X><Y>4.0</Y><Z>4.0</Z></Vector3>
+<CoordinateFrame name="CFrame"><X>6.0</X><Y>2.0</Y><Z>0.0</Z><R00>0.906308</R00><R01>0.0</R01><R02>0.422618</R02><R10>0.0</R10><R11>1.0</R11><R12>0.0</R12><R20>-0.422618</R20><R21>0.0</R21><R22>0.906308</R22></CoordinateFrame>
+<Color3uint8 name="Color3uint8">4283203788</Color3uint8>
+<token name="Material">256</token>
+<token name="shape">1</token>
+<float name="Transparency">0.0</float>
+<float name="Reflectance">0.0</float>
+</Properties></Item>
+</Item></roblox>

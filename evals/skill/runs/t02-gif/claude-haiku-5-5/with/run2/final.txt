@@ -1,0 +1,5 @@
+I made `clip.gif` in this folder. It is 480×270 pixels, 48 frames at 24 fps (about 2 seconds), and 884 KB. The render finished with no notes and no warnings.
+
+The scene has 25 parts (2 hidden), 6 motors, 3 welds, 2 lights and a camera. Ten parts move over the 48 frames, and the camera moves too. The parts are drawn as plain shapes: 18 blocks, 3 balls, 3 cylinders and 1 wedge. There are no meshes, textures or decals, and the look is Blender's, not Roblox's.
+
+**The Studio script has not been tested in Roblox Studio.** It is in `roblox/dump_scene.luau`. It parses as Lua 5.1 and the Blender side is tested, but expect small fixes the first time you run it in Studio. When you run it, start the receiver first with `./rbx2blend receive --dir dumps`, then paste the script into Studio's Command Bar. If Studio can't send the POST, set `SEND = "print"` in the script and use `./rbx2blend join output.txt`.

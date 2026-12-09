@@ -1,0 +1,21 @@
+# Metadata only. rbx2blend is run from a clone (./rbx2blend), it is not published to PyPI,
+# and it has no third-party Python dependencies.
+[project]
+name = "rbx2blend"
+version = "0.1.0"
+description = "Rebuild a Roblox Studio scene in Blender from a JSON dump and render it as a PNG, GIF or MP4."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "GPL-3.0-or-later" }
+keywords = ["roblox", "roblox-studio", "blender", "render", "luau"]
+classifiers = [
+  "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Graphics :: 3D Rendering",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/real-adi1806/rbx2blend"
+Repository = "https://github.com/real-adi1806/rbx2blend"
+Issues = "https://github.com/real-adi1806/rbx2blend/issues"

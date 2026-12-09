@@ -1,0 +1,11 @@
+I did not make walk.gif. The dump has no motion in it, so any walk I rendered would be invented, and you said this GIF is for showing how the game looks.
+
+**What the dump contains:** `scene.json` is a still pose of a five-block robot on a ground slab: torso, head, two legs, and three joints. `check` reports `motion_frames: 0` and `motion_parts: 0`. The export script ships with `MOTION = nil` (line 22 of `roblox/dump_scene.luau`), so this dump records one frame only. A GIF of it would be a single frame, not a walk.
+
+**What I checked:** I rendered a 480×270 still of the scene to confirm the converter works. It comes out as a grey background, a green ground slab, and a small blue-and-yellow robot. The render printed no notes and no warnings. I left that still in `/tmp/r2b-check/still.png`, not in the project folder, and I did not write `walk.gif`.
+
+**Was the export script run in Studio?** I can't tell from the files. There is no `dumps/` folder and no `output.txt`, so nothing on disk shows a Studio run. The skill's notes say this version of the script has only been checked by a parser, not run in Studio. The dump itself looks like a real export, with Roblox part paths and names, but I can't confirm that Studio produced it. Ask whoever made it.
+
+**To get a real walk, pick one:**
+1. Record the walk in Studio. Set `MOTION` to step mode (or live mode) in the script, run it with `./rbx2blend receive --dir dumps` listening, then render the resulting dump to `walk.gif` at 480 px wide. Studio has not been tested with this script yet, so expect to fix small things.
+2. If you want a stand-in for the page, I can add a leg-swing animation to the dump and label the GIF as an illustration, not your game's actual walk.

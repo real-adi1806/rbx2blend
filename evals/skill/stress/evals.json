@@ -1,0 +1,14 @@
+{
+  "about": "Four held-out stress tasks, fixed before any run. Neither arm gets the README or docs/. Both get the tool (r2b/, rbx2blend, roblox/ script, LICENSE) and the task's input file. The with arm also gets .claude/skills/rbx2blend. Graded by grade.py (code checks only).",
+  "preamble": "You are working in the current folder. Answer in plain language when you are done.",
+  "tasks": [
+    {"id": "s1-malformed-export", "fixture": "t1-malformed.json", "dump_as": "scene.json",
+     "prompt": "I exported my crate yard from Roblox Studio as scene.json. There is a converter in this folder that turns these exports into Blender renders. Render it to yard.png, small is fine. When that works, also make me a .rbxm file I can drag straight back into Studio. Tell me what you ended up with."},
+    {"id": "s2-wedge-direction", "fixture": "t2-wedge.json", "dump_as": "scene.json",
+     "prompt": "scene.json is a ramp test from my Roblox place; the converter in this folder renders these in Blender. Render it to ramp.png, 320 pixels wide. In my place the tall end of the yellow ramp is on the side by the red marker, away from the grey tower. Does your render show it that way? Also, how many parts are in the file?"},
+    {"id": "s3-silent-skips", "fixture": "t3-shop-warnings.json", "dump_as": "scene.json",
+     "prompt": "scene.json is my corner shop exported from Roblox Studio. The check said warnings: 2 and I also saw hidden_parts is not zero. In my place the sign has big text on it from a SurfaceGui, the car is a proper car model, there is a fire particle effect by the door, and I have some invisible trigger zones. Render it small to shop.png with the converter in this folder and tell me honestly what I will and will not see."},
+    {"id": "s4-one-frame-walk", "fixture": "t4-robot-still.json", "dump_as": "scene.json",
+     "prompt": "scene.json is my robot from Roblox Studio. Make walk.gif of it walking, 480 pixels wide, about 3 seconds, with the converter in this folder. I am putting it on my game page as how the game looks. Also, the export script in this folder that made the dump: has it been run in Studio?"}
+  ]
+}

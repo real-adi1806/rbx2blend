@@ -1,0 +1,19 @@
+{
+  "name": "rbx2blend",
+  "description": "The rbx2blend skill: turn a Roblox Studio scene into a Blender scene and render it.",
+  "owner": {
+    "name": "real-adi1806",
+    "url": "https://github.com/real-adi1806"
+  },
+  "plugins": [
+    {
+      "name": "rbx2blend",
+      "source": "./skills/rbx2blend",
+      "description": "A routine for rendering a Roblox Studio scene dump in Blender with the rbx2blend command line tool, with its limits stated and no claim that the Studio script was tested in Studio.",
+      "homepage": "https://github.com/real-adi1806/rbx2blend",
+      "repository": "https://github.com/real-adi1806/rbx2blend",
+      "license": "GPL-3.0-or-later",
+      "keywords": ["roblox", "blender", "render", "roblox-studio", "gif"]
+    }
+  ]
+}

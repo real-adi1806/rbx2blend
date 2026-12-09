@@ -1,0 +1,11 @@
+{
+ "task": "t03-warning",
+ "model": "claude-haiku-5-5",
+ "arm": "with",
+ "run": 2,
+ "seconds": 24.9,
+ "returncode": 0,
+ "cost_usd": 0.007310250000000001,
+ "skill_called": true,
+ "error": ""
+}

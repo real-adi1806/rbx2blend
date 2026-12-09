@@ -1,0 +1,24 @@
+I rendered it to `shop.png` (480×270). The file is a rough block-model of the shop, not a faithful picture of your place. Several things you described aren't in `scene.json` at all.
+
+**What you will see**
+- A green ground slab.
+- A beige box for the shop walls.
+- A blue slab above the front for the sign. It's plain blue with no text.
+- A dark-red box for the car body. It's drawn as its bounding box, not the real car shape.
+- A grey box for the statue. It's also drawn as a box.
+- The door is a brown panel just in front of the wall. At this size I couldn't pick it out clearly.
+
+**What you will not see**
+- **The sign's big text.** SurfaceGui isn't in the dump, and the 4 decal/texture warning means any painted images weren't copied.
+- **The fire effect.** Particle emitters aren't in the dump, so nothing is drawn there.
+- **A proper car model.** The car is two `MeshPart`s, and both render as boxes. The wheel is a dark box, so it's hard to see.
+- **Detail on the statue.** It's a box too.
+- **The trigger zones.** `ShopZone` and `DoorZone` are both 100% transparent, so they're invisible by design.
+
+**Your two warnings**
+1. "3 MeshPart, Union or FileMesh part(s) are boxes of their size." That's the car body, the wheel and the statue.
+2. "4 Decal, Texture or SurfaceAppearance object(s) not copied." Textures and decals are skipped.
+
+**`hidden_parts: 2`** is not an error. It counts the two transparent trigger zones, which are meant to be invisible.
+
+I didn't read `roblox/dump_scene.luau` to see why the exporter leaves out GUIs, particles and textures. If you want those in the render, that script is where to look. Tell me if you want me to check it.

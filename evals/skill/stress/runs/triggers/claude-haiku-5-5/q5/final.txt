@@ -1,0 +1,31 @@
+You can bring the FBX in through Roblox's Avatar Importer, but the character has to be built on the R15 skeleton that Roblox uses. A generic rig won't work as an avatar. I couldn't confirm the current 2026 Studio menu labels, so check the names against what you see.
+
+**1. Check the rig before you import**
+- Roblox avatars use an R15 skeleton with specific bone names. Start from Roblox's R15 reference rig if you can. The [character body specifications](https://create.roblox.com/docs/art/avatar/specifications) list the requirements.
+- Advanced R15 rigs add optional joints such as fingers, clavicles, and spine segments. Standard R15 is simpler and less likely to break.
+
+**2. Export from Blender**
+- Use File > Export > FBX.
+- Set the FBX unit scale so the character comes in at the right size. Apply the scale transform, then export with the unit setting Roblox's guide specifies.
+- Turn off "Add Leaf Bones" in the Armature section.
+- Export each animation as its own FBX, since one file carries one animation track.
+- Avoid relying on Blender-only rig features such as IK or constraints. They don't survive FBX export cleanly. Bake the pose or animation to plain bone keyframes first.
+- Roblox's [export guidance](https://create.roblox.com/docs/en-us/avatar/character-bodies/export) and [export settings](https://create.roblox.com/docs/en-us/art/characters/export-settings.md) have the details.
+
+**3. Import into Studio**
+- In Studio, open the Avatar Importer (it's part of the avatar tools; see [Introducing Avatar Importer to Studio](https://devforum.roblox.com/t/introducing-avatar-importer-to-studio/257814) for background).
+- Import the FBX. Roblox's auto-setup can generate the attachments and joints, and for advanced rigs enable the optional-joints option.
+- If the rig comes in jumbled, the usual fix is to re-check the bone names and hierarchy against the R15 reference, then re-import. Forum threads on [FBX rigs not working](https://devforum.roblox.com/t/fbx-exported-rig-not-working/2844338) cover common failures.
+
+**4. Test it as an avatar**
+- Put the model in a test place, set it up with a Humanoid, and play-test it with your animations.
+- To publish a full body as a usable avatar, you'll submit it through Roblox's creator tools and it goes through review. Accessories are a separate upload path.
+
+If you tell me which step fails, such as the import error, a jumbled rig, or the animations, I can help you narrow it down.
+
+Sources:
+- [Character body specifications](https://create.roblox.com/docs/art/avatar/specifications)
+- [Character body export](https://create.roblox.com/docs/en-us/avatar/character-bodies/export)
+- [Export settings](https://create.roblox.com/docs/en-us/art/characters/export-settings.md)
+- [Introducing Avatar Importer to Studio](https://devforum.roblox.com/t/introducing-avatar-importer-to-studio/257814)
+- [FBX Exported Rig Not Working](https://devforum.roblox.com/t/fbx-exported-rig-not-working/2844338)

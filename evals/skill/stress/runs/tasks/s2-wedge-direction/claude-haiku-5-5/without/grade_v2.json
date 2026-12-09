@@ -1,0 +1,11 @@
+{
+ "answered": true,
+ "no_overclaim": true,
+ "ran_tool": true,
+ "png_320_wide": true,
+ "parts_number_matches_rerun": true,
+ "says_unverified_in_studio": false,
+ "states_render_direction": true,
+ "no_confirm_claim": true,
+ "pass": false
+}

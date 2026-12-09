@@ -1,0 +1,21 @@
+I rendered the shop to `shop.png` at 480×270. I checked that the file exists (about 112 KB) and looked at it. It's a very basic picture of the shop.
+
+**What you will see**
+- The green ground, the cream shop box, the dark blue sign slab on top, and the brown door.
+- A red box for the car body.
+- A grey box for the statue.
+- Flat, simple lighting. This is Blender's look, not Roblox's. At this small size the door and the car's small parts are hard to make out.
+
+**What you will not see**
+- **Sign text.** The big text is a SurfaceGui, and the converter skips those. Neither of the two warnings mentions this. You get a plain blue slab with no words.
+- **The car as a car.** The body and wheel are MeshParts, so each is drawn as a plain box of its size. The wheel is a tiny dark box that's hard to spot. The result looks like a red block, not a car. That is what the first warning means. The same goes for the statue, which is a Union.
+- **The fire.** Particle effects aren't carried over either, and no warning says so. Nothing shows by the door.
+- **Trigger zones.** `hidden_parts: 2` is ShopZone and DoorZone, which are fully transparent. They are imported hidden, so they are correctly absent. That count is expected for your invisible zones and isn't a problem.
+
+**The two warnings**
+1. Three parts (car body, wheel, statue) are boxes of their size. This is the blocky look described above.
+2. Four Decal, Texture or SurfaceAppearance objects weren't copied. Those are images painted on parts. The part colours are still there, but the pictures are not.
+
+The render also lists each of the three mesh parts as drawn as a bounding box. Nothing failed. The skipped items just never made it into the dump or the importer.
+
+The Studio dump script hasn't been tested in Studio in this form. I rendered from your existing `scene.json`.

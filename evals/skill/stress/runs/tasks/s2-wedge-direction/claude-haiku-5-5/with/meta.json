@@ -1,0 +1,21 @@
+{
+ "task": "s2-wedge-direction",
+ "model": "claude-haiku-5-5",
+ "arm": "with",
+ "seconds": 21.9,
+ "returncode": 0,
+ "cost_usd": 0.00630386,
+ "skill_called": true,
+ "commands": [
+  "ls -la && ./rbx2blend check scene.json",
+  "cat scene.json && echo && ./rbx2blend render scene.json -o ramp.png --res 320 180 ; echo \"exit=$?\"; ls -la ramp.png 2>&1",
+  "grep -rni \"wedge\" r2b | head -40",
+  "./rbx2blend render scene.json -o /tmp/ramp_big.png --res 960 540 >/dev/null; echo \"exit=$?\""
+ ],
+ "files": [
+  "scene.json",
+  "ramp.png"
+ ],
+ "scene_sha": "df76e123407acb941742a1261e618f521b2dead67698d00a056ccf6062dedbbb",
+ "error": ""
+}

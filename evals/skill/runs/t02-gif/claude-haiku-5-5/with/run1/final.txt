@@ -1,0 +1,11 @@
+I made `clip.gif` in this folder: 480×270 pixels, 48 frames at 24 fps (about 2 seconds), 884 KB. The render reported no notes.
+
+It shows the 25 parts from `scene.json`: 18 blocks, 3 balls, 3 cylinders and 1 wedge, plus 6 joints and 2 lights. Ten of the parts are animated, and the camera moves too. The dump had no warnings. Two parts are hidden in the dump, so they may not appear. Meshes and textures are not in the dump, so every MeshPart, Union or FileMesh shows as a plain box. The look is Blender's, not Roblox's.
+
+**The Studio script has not been tested in Studio.** It parses as Lua 5.1 and the Blender side works, but I have not run `roblox/dump_scene.luau` inside Studio, so expect a small fix or two the first time. To use it on your place:
+
+1. In one terminal, run `./rbx2blend receive --dir dumps` and leave it listening.
+2. In Studio, paste `roblox/dump_scene.luau` into the Command Bar and run it.
+3. If Studio cannot send the dump to the receiver, set `SEND = "print"` in the script, copy the printed output to a file, and run `./rbx2blend join output.txt`.
+
+Only dump parts you made yourself.

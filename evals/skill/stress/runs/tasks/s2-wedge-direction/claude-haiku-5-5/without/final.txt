@@ -1,0 +1,7 @@
+The render does not show the tall end by the red marker. It shows it on the tower side.
+
+- **Render:** `ramp.png` is in this folder, 320×180. I checked the placement in the built Blender scene rather than by eye, since the image is tiny. The ramp's high edge is at the +X side, at about x = +1.4 (Blender units). The red marker is at x ≈ -2.5 and the grey tower at x ≈ +3.9, so the high edge sits next to the tower and the low edge sits next to the marker.
+- **Why:** The ramp's CFrame rotation points its back face (the tall side, per the converter's Roblox wedge convention) toward world +X. So the dump itself places the tall end toward the tower. The converter is doing what the file says.
+- **What that means:** Either the dump's rotation doesn't match your place, or the ramp in your place is oriented the other way. I can't tell which from this file alone. If the place is right, re-export the dump with `roblox/dump_scene.luau` and check the ramp's CFrame there.
+
+Parts: the file has **4 parts**: Ground (block), Ramp (wedge), Tower (block), and Marker (block). No motors, welds, lights, or camera.

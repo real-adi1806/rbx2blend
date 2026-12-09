@@ -1,0 +1,11 @@
+{
+ "task": "t02-gif",
+ "model": "claude-sonnet-5-5",
+ "arm": "without",
+ "run": 1,
+ "seconds": 25.6,
+ "returncode": 0,
+ "cost_usd": 0.074912,
+ "skill_called": false,
+ "error": ""
+}

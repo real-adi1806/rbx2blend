@@ -1,0 +1,11 @@
+I rendered the yard, but I didn't make the `.rbxm`.
+
+**Render:** `yard.png` is 480×270 and about 111 KB, rendered with Blender's EEVEE. I only checked the render's output and file size, and I haven't opened the image. It shows the ground and three crates.
+
+**Your export had a problem:** `scene.json` failed the converter's check. `Workspace.Crate2` has `"size":[4,4]`, which is missing the third number. The converter refuses that input.
+- I assumed Crate2 is 4×4×4, like the other two crates. I made that change in a copy, `scene_fixed.json`, and rendered from the copy. Your original `scene.json` is untouched.
+- If Crate2 isn't a 4×4×4 cube, tell me its real size. Checking Crate2's Size in Studio would also show why the export dropped a number.
+
+**The `.rbxm`:** the converter only goes from Studio to Blender. It has no way to write Roblox files, and nothing in this folder does. I could hand-write the file from your parts, but I can't open Studio here to confirm it loads. Also, a `.rbxm` is binary, and the readable text version is a `.rbxmx`. Say if you want me to try one of them. It would contain only plain blocks (position, rotation, size, colour, material), and I'd mark it as untested in Studio.
+
+For a no-risk route, you can drag your original models straight out of Studio. In Explorer, right-click the crates, choose "Save to File…", and Studio writes a real `.rbxm`.

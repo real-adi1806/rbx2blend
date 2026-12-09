@@ -1,0 +1,13 @@
+The render has the ramp backwards from your place: the tall end is next to the grey tower, and the slope runs down toward the red marker.
+
+**Render:** `ramp.png` is written at 320×180. The command reported no warnings or notes. The check found no problems.
+
+**Part count:** 4 parts. They are the ground, the yellow ramp (a wedge), the grey tower and the red marker.
+
+**Ramp direction:** The numbers in `scene.json` agree with the picture. The ramp is rotated so its tall back face points along +X, and the tower is at x=14. The red marker is at x=-9, on the low side.
+
+**Which side is wrong:** The converter's wedge code assumes a Roblox wedge is tall at its local back (+Z), and the skill notes say this was never checked against Studio. Your place shows the tall end by the marker, so either that assumption is wrong or the rotation was recorded differently. I haven't changed the converter, because I can't tell which from here. Flipping the wedge in `r2b/blender/importer.py` (`_wedge`) would match your place, but it would then be backwards for any wedge whose tall end really is at the back.
+
+To settle it, tell me the ramp's `Orientation` in Studio or check one more wedge. If you want, I can flip the wedge and re-render.
+
+I also made a larger 1200-pixel render in `/tmp/chk/` to see the ramp clearly, since the 320-pixel one is too small to tell the direction.
