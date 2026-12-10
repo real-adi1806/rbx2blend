@@ -102,17 +102,25 @@ class SkillMatchesTheTool(unittest.TestCase):
         for setting in ("NAME", "SEND", "PORT", "ROOT", "MOTION"):
             self.assertRegex(luau, rf"(?m)^local {setting} =", setting)
 
-    def test_the_skill_says_the_script_was_not_run_in_studio(self):
-        self.assertIn("has not been run in Studio", (SKILL / "SKILL.md").read_text())
+    def test_the_skill_states_exactly_how_far_the_script_was_run_in_studio(self):
+        # Updated 10 Dec 2026: the script WAS run in Studio once, on a still scene. The guard now
+        # checks the skill says that much and names what is still untested, so it cannot overclaim.
+        text = " ".join((SKILL / "SKILL.md").read_text().split())
+        self.assertIn("has been run in Studio once", text)
+        self.assertIn("Motion recording, `print` mode, joints, lights and characters have not been run in Studio", text)
 
     def test_no_motion_dump_gets_a_still_not_a_one_frame_gif(self):
         text = " ".join((SKILL / "SKILL.md").read_text().split())
         self.assertIn("say there is no motion and render a still PNG instead", text)
         self.assertIn("Never make a one-frame GIF or video", text)
 
-    def test_wedge_direction_is_called_an_assumption_in_the_skill_itself(self):
+    def test_skill_states_which_shapes_were_checked_against_studio(self):
+        # Updated 10 Dec 2026: the wedge direction was checked in Studio and matches; CornerWedge
+        # is still a box and the Head is unchecked, and the skill must keep saying so.
         text = " ".join((SKILL / "SKILL.md").read_text().split())
-        self.assertIn("Wedge slope direction (assumed high at the back)", text)
+        self.assertIn("Wedge slope direction (high at the back, +Z) was checked against Studio", text)
+        self.assertIn("CornerWedge is drawn as a box", text)
+        self.assertIn("the Head shape is unchecked", text)
 
 
 class Manifest(unittest.TestCase):

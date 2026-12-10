@@ -151,16 +151,19 @@ no reliable difference (`evals/skill/stress/RESULTS.md`). Small samples, checks 
 
 ## Limits
 
-- **The Studio script has not been run in Studio in this form.** It parses as Lua 5.1. The Blender side has imported
-  real Studio dumps written by an earlier version of the script (not included here), but the tests in this repo use
-  dumps made by Python. Expect to fix small things the first time you run the script on a real place.
+- **The Studio script has been run in Studio once** (Studio 0.750, macOS, 10 Dec 2026), on a still test scene of 8
+  anchored parts: block, ball, cylinder, wedge, corner wedge, a tilted block, a Neon bar and a floor. It posted to the
+  receiver with no edits, and the Blender render matched Studio's view for camera, positions, rotations, sizes and the
+  cylinder's axis. Not yet run in Studio: motion recording, `print` mode, joints (Motor6D, welds), lights and
+  characters. The tests in this repo still use dumps made by Python.
 - **No meshes, textures or decals.** MeshParts, Unions and FileMeshes come in as boxes of their size and are counted in the dump's warnings;
   Decals, Textures and SurfaceAppearance are skipped and counted there too. SurfaceGuis, Terrain, particles and Beams are skipped
   without being counted.
   Studio's own [glTF export](https://create.roblox.com/docs/art/modeling/gltf-export) (beta) carries meshes and textures
   you have rights to, but no animation; this tool carries camera, lights and motion, but no meshes.
-- **Shapes I could not check against Studio:** the wedge's slope direction (assumed high at the back, +Z), the Head mesh
-  (drawn as a rounded cylinder) and CornerWedge (drawn as a box).
+- **Shapes:** the wedge's slope direction (high at the back, +Z) matches Studio (checked 10 Dec). CornerWedge is drawn
+  as a box; in Studio it is a pyramid with its peak over one corner. The Head mesh (drawn as a rounded cylinder) has not
+  been checked. Neon parts render as a flat pale colour with no glow, and the sky is not carried over.
 - **Live motion recording** samples on Heartbeat, so a slow frame repeats the previous state. Step mode is exact.
 - **Big places** make big files: motion costs 12 numbers per moving part per frame.
 - Tested on macOS with Blender 5.2.3 only. The tests that need no Blender also run on Linux in CI (Python 3.9, 3.13 and 3.15); CI does not install Blender, so the render tests are skipped there.

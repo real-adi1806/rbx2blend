@@ -48,9 +48,9 @@ In short: `./rbx2blend receive --dir dumps` in one terminal, then paste `roblox/
 Studio's Command Bar. If Studio cannot POST, set `SEND = "print"` in the script and use
 `./rbx2blend join output.txt`.
 
-**The Studio script has not been run in Studio in this form.** It parses as Lua 5.1 and the Blender
-side is tested, but expect to fix small things the first time. Say this when you hand over the
-script, and never write that it was tested in Studio.
+**The Studio script has been run in Studio once**, on a still scene of 8 anchored parts (Studio 0.750,
+10 Dec 2026), and the render matched Studio's view. Motion recording, `print` mode, joints, lights and
+characters have not been run in Studio. Say this when you hand over the script, and never claim more.
 
 If the Roblox Studio MCP is connected, you may run the dump script through it with the receiver
 already listening, in Edit mode only. Never publish, save to Roblox, or start a playtest for this.
@@ -64,9 +64,8 @@ Otherwise ask the person to paste it.
 - Only parts the person made themselves should be dumped (Roblox terms). See
   [references/limits-and-claims.md](references/limits-and-claims.md) for what to say and what never to claim.
 - Tested on macOS with Blender 5.2.3 only.
-- Wedge slope direction (assumed high at the back), the Head shape and CornerWedge have never been
-  checked against Studio. If someone asks which way a ramp faces, say what the render shows and that
-  the direction is an assumption.
+- Wedge slope direction (high at the back, +Z) was checked against Studio and matches. CornerWedge
+  is drawn as a box (Studio shows a pyramid peaked over one corner); the Head shape is unchecked.
 
 ## Never claim
 

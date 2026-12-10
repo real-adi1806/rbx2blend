@@ -1,7 +1,8 @@
 # Running the Studio dump script
 
-**Untested in Studio in this form.** The script parses as Lua 5.1. An earlier version produced real
-dumps that the Blender side imported, but this version has only been checked by a parser. Tell the
+**Run in Studio once, on a still scene.** On 10 Dec 2026 (Studio 0.750) this version dumped 8 anchored
+parts and the camera, posted to the receiver with no edits, and the render matched Studio's view.
+Motion recording, `print` mode, joints, lights and characters have not been run in Studio. Tell the
 person, and be ready to read an error from Studio's Output window.
 
 ## By hand

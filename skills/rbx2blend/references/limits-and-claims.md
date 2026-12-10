@@ -13,10 +13,11 @@ that a render looks like Roblox.
 - Say it is Blender's lighting, with starting values for lights (`--light-w`) and sun (`--sun`) that
   can be tuned with those flags.
 
-## Shapes not checked against Studio
+## Shapes against Studio
 
-The wedge's slope direction (assumed high at the back), the Head mesh (drawn as a rounded cylinder) and
-CornerWedge (drawn as a box).
+Checked 10 Dec 2026: the wedge's slope direction (high at the back, +Z) matches Studio. CornerWedge is
+drawn as a box, while Studio shows a pyramid peaked over one corner. Not checked: the Head mesh (drawn as
+a rounded cylinder). Neon renders as a flat pale colour with no glow.
 
 ## Live motion
 
@@ -24,7 +25,7 @@ Live recording samples on Heartbeat, so a slow frame repeats the previous state.
 
 ## Never claim
 
-- The Studio script was tested in Studio.
+- The Studio script was tested in Studio beyond one still scene (no motion, joints, lights or characters yet).
 - The render matches Roblox's lighting or materials.
 - Meshes, textures or decals came through.
 - A file exists, or is a valid image, without having looked.
